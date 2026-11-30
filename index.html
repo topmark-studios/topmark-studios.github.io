@@ -32,7 +32,7 @@ nav .links a:hover { color:var(--text); }
 .pill:hover { background:var(--text); color:var(--bg); border-color:var(--text); }
 .pill.solid { background:var(--text); color:var(--bg); } .pill.solid:hover { background:var(--orange); border-color:var(--orange); color:#fff; }
 /* hero */
-.hero { padding:170px 0 10px; display:flex; flex-direction:column; }
+.hero { padding:170px 40px 10px; display:flex; flex-direction:column; }
 .hero .top { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; }
 .hero h1 { font-family:var(--serif); font-weight:400; font-size:clamp(110px, 19vw, 300px); line-height:.82; letter-spacing:-.035em; }
 .hero h1 i { color:var(--orange); }
@@ -129,7 +129,7 @@ section { padding:150px 0 0; }
 .studio { margin-top:34px; display:flex; gap:16px; align-items:center; padding:20px; border:1px solid var(--line); border-radius:16px; }
 .studio img { width:44px; height:44px; border-radius:10px; }
 /* contact */
-.contact { text-align:center; padding:180px 0 120px; }
+.contact { text-align:center; padding:180px 40px 120px; }
 .contact h2 { font-family:var(--serif); font-weight:400; font-size:clamp(70px, 11vw, 170px); line-height:.9; letter-spacing:-.03em; }
 .contact h2 i { color:var(--orange); }
 .contact p { color:var(--dim); margin:28px auto 36px; max-width:460px; }
@@ -142,7 +142,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 .rv.in { opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; } }
 @media (max-width:980px) {
-  .wrap { padding:0 22px; } nav .links { display:none; } .mark, nav .pill { white-space:nowrap; } nav .pill { margin-left:auto; padding:8px 14px; font-size:13px; } .hero .meta { gap:18px; } .hero .meta div { min-width:40%; } .hero { padding-top:120px; } .hero .top { flex-direction:column; align-items:flex-start; }
+  .wrap { padding:0 22px; } nav .links { display:none; } .mark, nav .pill { white-space:nowrap; } nav .pill { margin-left:auto; padding:8px 14px; font-size:13px; } .hero .meta { gap:18px; } .hero .meta div { min-width:40%; } .hero { padding:120px 22px 10px; } .contact { padding:120px 22px 90px; } .hero .top { flex-direction:column; align-items:flex-start; }
   .head, .proj, .about { grid-template-columns:1fr; gap:30px; } .proj.flip .media { order:0; } .media .phone { display:none; }
   .steps, .skills { grid-template-columns:1fr; } .step { border-right:0; border-bottom:1px solid var(--line); padding:28px 0 !important; }
   .facts { grid-template-columns:1fr 1fr; } section { padding-top:100px; }
