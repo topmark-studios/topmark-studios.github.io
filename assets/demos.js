@@ -9,7 +9,7 @@
   // waveform: bars that pulse like speech
   const wave = (x0, x1, y, h, color, n, seed = 1) => { let s = ''; for (let i = 0; i < n; i++) { const r = Math.abs(Math.sin(i * 1.7 + seed) * Math.cos(i * 0.6 + seed * 2)); const bh = 6 + r * h; const x = x0 + i * (x1 - x0) / n;
     s += `<rect class="bar" style="--d:${(i % 7) * 0.09}s" x="${x.toFixed(1)}" y="${(y - bh / 2).toFixed(1)}" width="${((x1 - x0) / n * 0.55).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${color}"/>`; } return s; };
-  const check = (x, y, d, c = '#2f9e44') => `<g class="pop" style="--d:${d}s"><circle cx="${x}" cy="${y}" r="11" fill="${c}"/><path d="M${x - 5} ${y} l4 4 l7 -8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const check = (x, y, d, c = '#2f9e44', tick = '#fff') => `<g class="pop" style="--d:${d}s"><circle cx="${x}" cy="${y}" r="11" fill="${c}"/><path d="M${x - 5} ${y} l4 4 l7 -8" stroke="${tick}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 
   /* ---------- FlatReels: a paper cut-out character ---------- */
   const cutout = (x, y, shirt = F.acc, hat = true) => { const parts = (st, sw) => `
@@ -101,7 +101,7 @@
 
 
   /* ---------- Reelwright: long video in, posted vertical clips out ---------- */
-  const R = { bg: '#14121c', panel: '#1e1b29', line: '#2f2a44', ink: '#ece9f5', dim: '#8f88a8', acc: '#8b5cf6', hot: '#f43f5e' };
+  const R = { bg: '#14121c', panel: '#1e1b29', line: '#2f2a44', ink: '#ece9f5', dim: '#8f88a8', acc: '#ffd43b', hot: '#f43f5e' };
   const face = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e9c39b"/><circle cx="${cx - r * .35}" cy="${cy - r * .1}" r="${r * .1}" fill="#222"/><circle cx="${cx + r * .35}" cy="${cy - r * .1}" r="${r * .1}" fill="#222"/><path d="M${cx - r * .35} ${cy + r * .3} q${r * .35} ${r * .35} ${r * .7} 0" stroke="#222" stroke-width="${r * .1}" fill="none" stroke-linecap="round"/>`;
   const game = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#243659"/><rect x="${x}" y="${y + h * .62}" width="${w}" height="${h * .38}" fill="#2f6b4f"/><rect x="${x + w * .18}" y="${y + h * .38}" width="${w * .1}" height="${h * .26}" fill="#f2b705"/><rect x="${x + w * .62}" y="${y + h * .3}" width="${w * .14}" height="${h * .34}" fill="#e64980"/><circle cx="${x + w * .82}" cy="${y + h * .18}" r="${h * .08}" fill="#fff6c2"/>`;
   const reel = { label: 'Link', idea: 'twitch.tv/somestreamer  (live)', steps: [
@@ -128,7 +128,7 @@
         ${fade(1.4, `<rect x="40" y="222" width="104" height="24" rx="12" fill="${R.panel}"/>${T(92, 238, 'silences cut', { size: 10.5, w: 600, fill: R.ink, anchor: 'middle' })}`)}${fade(1.7, `<rect x="152" y="222" width="118" height="24" rx="12" fill="${R.panel}"/>${T(211, 238, 'zoom on loud bits', { size: 10.5, w: 600, fill: R.ink, anchor: 'middle' })}`)}`) },
     { t: 'Post', d: 'Connect YouTube, TikTok or Instagram and it posts now, on a schedule, or fully on autopilot, with captions and hashtags it writes itself.',
       s: svg(R.bg, `${[['YouTube Shorts', 'Posted now'], ['TikTok', 'Today 6:00 pm'], ['Reels', 'Autopilot']].map(([n, w], i) => { const x = 60 + i * 130; return fade(.15 + i * .3, `<rect x="${x}" y="22" width="100" height="168" rx="12" fill="#000" stroke="${R.line}" stroke-width="2"/><rect x="${x + 6}" y="30" width="88" height="70" rx="5" fill="#3a3550"/>${face(x + 50, 64, 20)}${game(x + 6, 104, 88, 78)}
-          ${T(x + 50, 212, n, { size: 12, w: 700, fill: R.ink, anchor: 'middle' })}${T(x + 50, 230, w, { size: 11, fill: R.dim, anchor: 'middle' })}`) + check(x + 92, 28, .6 + i * .3, R.acc); }).join('')}
+          ${T(x + 50, 212, n, { size: 12, w: 700, fill: R.ink, anchor: 'middle' })}${T(x + 50, 230, w, { size: 11, fill: R.dim, anchor: 'middle' })}`) + check(x + 92, 28, .6 + i * .3, R.acc, '#14121c'); }).join('')}
         ${fade(1.6, T(240, 258, '#clips #gaming #highlights  ·  captions written for each platform', { size: 11, fill: R.dim, anchor: 'middle' }))}`) },
   ] };
 
@@ -140,8 +140,13 @@
     const show = i => { cur = i; stage.innerHTML = D.steps[i].s; desc.textContent = D.steps[i].d; stage.querySelectorAll('animateMotion').forEach(a => { try { a.beginElement(); } catch {} });
       rail.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); }); };
     const auto = () => { clearTimeout(timer); timer = setTimeout(() => { show((cur + 1) % D.steps.length); auto(); }, 4200); };
-    rail.onclick = e => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.i); auto(); };
+    rail.onclick = e => { const b = e.target.closest('button'); if (!b) return; started = true; typed.textContent = D.idea; show(+b.dataset.i); auto(); };
     const start = () => { if (started) return; started = true; let n = 0; const go = () => { typed.textContent = D.idea.slice(0, ++n); if (n < D.idea.length) setTimeout(go, 38); else setTimeout(() => { show(0); auto(); }, 500); }; go(); };
-    new IntersectionObserver(es => es.forEach(e => e.isIntersecting && start()), { threshold: .35 }).observe(el);
+    desc.textContent = D.steps[0].d; stage.innerHTML = D.steps[0].s; // never an empty box, even before it starts
+    rail.querySelector('button').classList.add('on');
+    // start as soon as any part is on screen (and anyway after a moment, in case the browser never reports it)
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && start()), { threshold: 0.05 }); io.observe(el);
+    setTimeout(() => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) start(); }, 1200);
+    addEventListener('scroll', () => { if (!started) { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) start(); } }, { passive: true });
   }
 })();
