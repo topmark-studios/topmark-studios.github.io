@@ -122,6 +122,18 @@ section { padding:150px 0 0; }
 .final video { width:100%; height:100%; object-fit:cover; display:block; }
 .final .snd { position:absolute; right:7px; bottom:7px; width:26px; height:26px; border-radius:50%; background:rgba(0,0,0,.6); display:grid; place-items:center; font-size:12px; }
 .final p { color:var(--dim); font-size:14.5px; margin-top:6px; max-width:300px; }
+/* studio */
+.studio-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+.sg { background:var(--bg); padding:34px 32px 36px; display:flex; flex-direction:column; gap:14px; }
+.sg.big { background:var(--bg2); }
+.sg .lead { font-family:var(--serif); font-size:30px; line-height:1.15; color:var(--text); } .sg .lead b { color:var(--orange); font-weight:400; font-style:italic; }
+.sg p { color:var(--dim); font-size:15px; }
+.sg-facts { display:flex; gap:28px; margin-top:auto; padding-top:18px; border-top:1px solid var(--line); }
+.sg-facts b { display:block; font-family:var(--serif); font-weight:400; font-size:40px; line-height:1; } .sg-facts span { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+.prod { list-style:none; padding:0; display:flex; flex-direction:column; gap:16px; }
+.prod li { display:flex; gap:14px; align-items:flex-start; } .prod img { width:38px; height:38px; border-radius:9px; flex:none; }
+.prod b { display:block; font-weight:500; } .prod span { color:var(--dim); font-size:14px; line-height:1.45; }
+.soon { margin-top:auto; align-self:flex-start; border:1px dashed var(--line); border-radius:999px; padding:8px 16px; font-size:13px; color:var(--dim); }
 /* experience */
 .xp { border-top:1px solid var(--line); }
 .xp .row { display:grid; grid-template-columns:140px 1fr 1.2fr; gap:40px; padding:34px 0; border-bottom:1px solid var(--line); align-items:baseline; }
@@ -169,7 +181,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 @media (max-width:980px) {
   .wrap { padding:0 22px; } nav .links { display:none; } .mark, nav .pill { white-space:nowrap; } nav .pill { margin-left:auto; padding:8px 14px; font-size:13px; } .hero .meta { gap:18px; } .hero .meta div { min-width:40%; } .hero { padding:120px 22px 10px; } .contact { padding:120px 22px 90px; } .hero .top { flex-direction:column; align-items:flex-start; }
   .head, .proj, .about, .xp .row { grid-template-columns:1fr; gap:30px; } .xp .row { gap:10px; } .proj.flip .media { order:0; } .media .phone { display:none; }
-  .steps, .skills { grid-template-columns:1fr; } .shots-grid { grid-template-columns:1fr 1fr; } .step { border-right:0; border-bottom:1px solid var(--line); padding:28px 0 !important; }
+  .steps, .skills, .studio-grid { grid-template-columns:1fr; } .shots-grid { grid-template-columns:1fr 1fr; } .step { border-right:0; border-bottom:1px solid var(--line); padding:28px 0 !important; }
   .facts { grid-template-columns:1fr 1fr; } section { padding-top:100px; }
 }
 </style>
@@ -178,7 +190,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 
 <nav id="nav"><div class="wrap">
   <a class="mark" href="#top"><img src="assets/mark.svg" alt="">TopMark Studios</a>
-  <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#process">Process</a><a href="#skills">Skills</a><a href="#about">About</a></div>
+  <div class="links"><a href="#studio">TopMark Studios</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#process">Process</a><a href="#skills">Skills</a><a href="#about">About</a></div>
   <a class="pill" href="#contact">Get in touch</a>
 </div></nav>
 
@@ -198,6 +210,32 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
   </div>
 </header>
 
+<section id="studio"><div class="wrap">
+  <div class="head rv"><span class="label">TopMark Studios</span><h2>A one-person studio, <i>for now.</i></h2></div>
+  <div class="studio-grid rv">
+    <div class="sg big">
+      <span class="label">What it is</span>
+      <p class="lead">TopMark Studios is my independent software studio. It's one person: <b>me</b>.</p>
+      <p>I come up with the ideas, write the code, design the look, test every version and ship it. No team, no investors, just products I'd want to use myself, built properly.</p>
+      <div class="sg-facts"><div><b>1</b><span>person</span></div><div><b>3</b><span>products</span></div><div><b>More</b><span>on the way</span></div></div>
+    </div>
+    <div class="sg">
+      <span class="label">What it does now</span>
+      <ul class="prod">
+        <li><img src="assets/reelwright-logo.png" alt=""><div><b>Reelwright</b><span>Long videos and live streams into posted vertical clips. Web app with Free and Pro plans.</span></div></li>
+        <li><img src="assets/flatreels-logo.png" alt=""><div><b>FlatReels</b><span>2D paper-cutout cartoons from one sentence. Free download.</span></div></li>
+        <li><img src="assets/blockreels-logo.png" alt=""><div><b>BlockReels</b><span>3D blocky-character Shorts from one sentence. Free download.</span></div></li>
+      </ul>
+    </div>
+    <div class="sg">
+      <span class="label">What's next</span>
+      <p class="lead">Multiple new projects are in the works.</p>
+      <p>Each one starts with the same question: what would make making things easier? New tools will show up here as they're ready.</p>
+      <span class="soon">Upcoming projects · stay tuned</span>
+    </div>
+  </div>
+</div></section>
+
 <section id="work"><div class="wrap">
   <div class="head rv"><span class="label">Selected work · 01—03</span><h2>Things I've built, <i>shipped and used.</i></h2></div>
 
@@ -211,7 +249,6 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <p>I built it in <b>Python</b>: a video engine (FFmpeg, Whisper, Gemini), a web server with accounts, Google sign-in and paid plans, and integrations that post to YouTube, TikTok and Instagram.</p>
       <div class="facts"><div><span>Input</span><b>Links, files, live</b></div><div><span>Output</span><b>Captioned 9:16 clips</b></div><div><span>Plans</span><b>Free + Pro</b></div></div>
       <div class="tags"><span>Python</span><span>FFmpeg</span><span>Whisper</span><span>Gemini API</span><span>OAuth</span><span>Payments</span></div>
-      <div class="links-row"><a class="pill solid" href="https://github.com/topmark-studios/reelwright" target="_blank" rel="noopener">Source code ↗</a></div>
     </div>
   </article>
   <div class="shots rv"><span class="label">Inside Reelwright · the real app</span><div class="shots-grid"><button class="shot" data-src="assets/rw-create.jpg" data-cap="Create: Paste a link or drop a file, choose layout and shape."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-create.jpg" alt="Reelwright Create page" loading="lazy"><span class="cap"><b>Create</b>Paste a link or drop a file, choose layout and shape.</span></button><button class="shot" data-src="assets/rw-schedule.jpg" data-cap="Schedule: Connected accounts, scheduled posts and autopilot."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-schedule.jpg" alt="Reelwright Schedule page" loading="lazy"><span class="cap"><b>Schedule</b>Connected accounts, scheduled posts and autopilot.</span></button><button class="shot" data-src="assets/rw-pricing.jpg" data-cap="Pricing: Free and Pro plans, paid through Gumroad."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-pricing.jpg" alt="Reelwright Pricing page" loading="lazy"><span class="cap"><b>Pricing</b>Free and Pro plans, paid through Gumroad.</span></button></div></div>
