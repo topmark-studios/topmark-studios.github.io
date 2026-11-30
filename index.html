@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maaz · TopMark Studios</title>
-<meta name="description" content="Maaz builds tools that turn ideas into finished animated videos. FlatReels, BlockReels and more, under TopMark Studios.">
+<meta name="description" content="Maaz builds tools that turn ideas and streams into finished videos: Reelwright, FlatReels and BlockReels, under TopMark Studios.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ section { padding:150px 0 0; }
 .dm-top .lab { color:var(--dim); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
 .dm-idea { flex:1; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:8px 16px; min-height:38px; }
 .caret { display:inline-block; width:2px; height:16px; background:var(--orange); vertical-align:-3px; margin-left:2px; animation:blink 1s steps(1) infinite; }
-.demo.blue .caret { background:var(--blue); }
+.demo.blue .caret { background:var(--blue); } .demo.violet .caret { background:#8b5cf6; }
 @keyframes blink { 50% { opacity:0; } }
 .dm-stage { aspect-ratio:16/9; background:#0b0a08; } .dm-stage svg { display:block; width:100%; height:100%; }
 .dm-desc { padding:16px 20px 4px; color:var(--dim); font-size:14.5px; min-height:72px; }
@@ -84,7 +84,7 @@ section { padding:150px 0 0; }
 .dm-steps button span { display:block; font-family:var(--serif); font-size:15px; opacity:.7; }
 .dm-steps button.on, .dm-steps button.done { color:var(--text); }
 .dm-steps button i { position:absolute; left:0; top:-2px; height:2px; width:0; background:var(--orange); }
-.demo.blue .dm-steps button i { background:var(--blue); }
+.demo.blue .dm-steps button i { background:var(--blue); } .demo.violet .dm-steps button i { background:#8b5cf6; }
 .dm-steps button.done i { width:100%; } .dm-steps button.on i { animation:fill 4.2s linear forwards; }
 @keyframes fill { to { width:100%; } }
 /* animations inside the demo drawings */
@@ -103,6 +103,8 @@ section { padding:150px 0 0; }
 .demo .trail { stroke-dashoffset:200; animation:trail 2.6s ease forwards; } @keyframes trail { to { stroke-dashoffset:0; } }
 .demo .shift { animation:shift .8s 1.2s ease forwards; } @keyframes shift { to { transform:translate(22px, 12px); } }
 .demo .bad { animation:bad .4s 1.2s forwards; } @keyframes bad { to { opacity:0; } }
+.demo .pulse { animation:pulse 1s ease-in-out infinite alternate; } @keyframes pulse { to { opacity:.45; } }
+.demo .draw { stroke-dasharray:900; stroke-dashoffset:900; animation:trail 1.8s ease forwards; }
 .demo .good { opacity:0; animation:dfade .4s 1.5s forwards; }
 /* experience */
 .xp { border-top:1px solid var(--line); }
@@ -174,19 +176,32 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
   </div>
   <div class="meta rv">
     <div><span class="label">Role</span><b>Founder, developer, designer</b></div>
-    <div><span class="label">Released</span><b>2 open-source apps</b></div>
-    <div><span class="label">Language</span><b>JavaScript</b></div>
+    <div><span class="label">Built</span><b>3 apps</b></div>
+    <div><span class="label">Languages</span><b>Python · JavaScript</b></div>
     <div><span class="label">Currently</span><b>Student</b></div>
   </div>
 </header>
 
 <section id="work"><div class="wrap">
-  <div class="head rv"><span class="label">Selected work · 01—02</span><h2>Two engines, <i>one sentence in.</i></h2></div>
+  <div class="head rv"><span class="label">Selected work · 01—03</span><h2>Things I've built, <i>shipped and used.</i></h2></div>
 
   <article class="proj rv">
+    <div class="media"><div class="demo violet" data-demo="reel"><div class="dm-top"><span class="lab">Link</span><span class="dm-idea"><span class="typed"></span><i class="caret"></i></span></div><div class="dm-stage"></div><p class="dm-desc">Scroll here to watch it work.</p><div class="dm-steps"></div></div></div>
+    <div>
+      <span class="num">01 · Major project</span>
+      <h3>Reelwright</h3>
+      <p><b>Paste your stream, get scroll-stopping clips, and Reelwright posts them for you.</b> A web app that turns long videos and live streams into short vertical clips for TikTok, YouTube Shorts and Instagram Reels.</p>
+      <p>It transcribes the speech, has AI pick and score the best moments (and clips whatever makes the live chat go wild), cuts them vertical with face tracking and word-by-word captions, then posts them now, on a schedule, or on autopilot.</p>
+      <p>I built it in <b>Python</b>: a video engine (FFmpeg, Whisper, Gemini), a web server with accounts, Google sign-in and paid plans, and integrations that post to YouTube, TikTok and Instagram.</p>
+      <div class="facts"><div><span>Input</span><b>Links, files, live</b></div><div><span>Output</span><b>Captioned 9:16 clips</b></div><div><span>Plans</span><b>Free + Pro</b></div></div>
+      <div class="tags"><span>Python</span><span>FFmpeg</span><span>Whisper</span><span>Gemini API</span><span>OAuth</span><span>Payments</span></div>
+    </div>
+  </article>
+
+  <article class="proj flip rv">
     <div class="media"><div class="demo " data-demo="flat"><div class="dm-top"><span class="lab">Idea</span><span class="dm-idea"><span class="typed"></span><i class="caret"></i></span></div><div class="dm-stage"></div><p class="dm-desc">Scroll here to watch it work.</p><div class="dm-steps"></div></div></div>
     <div>
-      <span class="num">01</span>
+      <span class="num">02</span>
       <h3><img src="assets/flatreels-logo.png" alt="">FlatReels</h3>
       <p>A Windows app that makes <b>2D paper-cutout cartoons</b>. Type an idea and it writes the script, records a narrator, animates every scene, checks that nothing passes through anything, and renders a video ready to upload.</p>
       <p>I designed the whole pipeline and <b>wrote significant parts of the engine in JavaScript</b>: scene timing, character animation and the frame checks. I used an AI coding assistant to move faster, and tested every version until the videos stopped looking "AI-made".</p>
@@ -196,10 +211,10 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
     </div>
   </article>
 
-  <article class="proj flip rv">
+  <article class="proj rv">
     <div class="media"><div class="demo blue" data-demo="block"><div class="dm-top"><span class="lab">Idea</span><span class="dm-idea"><span class="typed"></span><i class="caret"></i></span></div><div class="dm-stage"></div><p class="dm-desc">Scroll here to watch it work.</p><div class="dm-steps"></div></div></div>
     <div>
-      <span class="num">02</span>
+      <span class="num">03</span>
       <h3><img src="assets/blockreels-logo.png" alt="">BlockReels</h3>
       <p>The 3D sister app: <b>short comedy and explainer videos</b> starring original blocky characters, with voiced dialogue, lip-sync, walking paths, camera framing and lighting, all generated from one sentence.</p>
       <p>The hard part was making it believable: characters that never clip through furniture, cameras that keep faces on screen, and hands that actually hold things. <b>I worked on the engine code myself in JavaScript with three.js</b>, alongside an AI assistant.</p>
@@ -213,7 +228,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 <section id="experience"><div class="wrap">
   <div class="head rv"><span class="label">Experience</span><h2>Where I build <i>and break things.</i></h2></div>
   <div class="xp rv">
-    <div class="row"><div class="when">Now</div><div><h4>Founder &amp; Developer</h4><span class="org">TopMark Studios</span></div><p>My own label. I design, build and release FlatReels and BlockReels, and write significant parts of their engines in JavaScript.</p></div>
+    <div class="row"><div class="when">Now</div><div><h4>Founder &amp; Developer</h4><span class="org">TopMark Studios</span></div><p>My own label. I design, build and release Reelwright (Python), FlatReels and BlockReels (JavaScript).</p></div>
     <div class="row"><div class="when">2022 – 2025</div><div><h4>Beta Tester · Quality Assurance</h4><span class="org">CM Client</span></div><p>I tested pre-release builds before they reached players, actively hunting for bugs and reporting them with clear steps so the developers could reproduce and fix them.</p></div>
   </div>
 </div></section>
@@ -232,20 +247,20 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
   <div class="head rv"><span class="label">Skills</span><h2>What I bring <i>to a project.</i></h2></div>
   <div class="skills rv">
     <div class="skill"><span class="i">(01)</span><h4>Product design</h4><p>Deciding what to build, for whom, and what to leave out. Two apps, each with a clear purpose.</p></div>
-    <div class="skill"><span class="i">(02)</span><h4>JavaScript</h4><p>I write JavaScript and built significant parts of both engines: 2D canvas animation, 3D scenes in three.js, and Node.js tools. I also pair with AI to move faster.</p></div>
+    <div class="skill"><span class="i">(02)</span><h4>Python &amp; JavaScript</h4><p>Python for Reelwright: a video engine, a web server, accounts, payments and social posting. JavaScript for the FlatReels and BlockReels engines: canvas, three.js and Node.js. I also pair with AI to move faster.</p></div>
     <div class="skill"><span class="i">(03)</span><h4>Storytelling</h4><p>Scripts that hook in the first line and land a payoff, from comedy shorts to longer explainers.</p></div>
     <div class="skill"><span class="i">(04)</span><h4>Visual direction</h4><p>Characters, camera framing, captions and colour: making generated video feel made by a person.</p></div>
     <div class="skill"><span class="i">(05)</span><h4>Brand &amp; interface</h4><p>Logos, websites and app interfaces with their own identity: paper cut-outs for one, toy blocks for the other.</p></div>
     <div class="skill"><span class="i">(06)</span><h4>Quality assurance</h4><p>Beta tester at CM Client from 2022 to 2025: finding bugs in pre-release builds and reporting them clearly. I test my own releases the same way, as a stranger would.</p></div>
   </div>
-  <div class="tools rv"><span class="label">Built with</span><span>JavaScript</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
+  <div class="tools rv"><span class="label">Built with</span><span>Python</span><span>JavaScript</span><span>Whisper</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
 </div></section>
 
 <section id="about"><div class="wrap about">
   <p class="big rv">I'm Maaz, a student who would rather <em>make things</em> than just watch them.</p>
   <div class="body rv">
     <p>TopMark Studios is the name I publish my projects under. It started with one question: could a single sentence become a finished, watchable video? Two apps later, the answer is yes.</p>
-    <p><b>I write JavaScript</b> and built significant parts of both engines myself: the animation, the scene logic and the checks that keep every frame clean. I also work with an AI coding assistant to move faster; I decide what gets made, set the quality bar, and test every version.</p>
+    <p><b>I write Python and JavaScript.</b> Reelwright is built in Python, and I built significant parts of the FlatReels and BlockReels engines myself in JavaScript: the animation, the scene logic and the checks that keep every frame clean. I also work with an AI coding assistant to move faster; I decide what gets made, set the quality bar, and test every version.</p>
     <p>Next, I want real people using these tools, and to keep making them better.</p>
     <div class="studio"><img src="assets/mark.svg" alt=""><div><b>TopMark Studios</b><div class="label" style="letter-spacing:.08em;text-transform:none;margin-top:2px">FlatReels · BlockReels</div></div></div>
   </div>

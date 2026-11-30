@@ -99,10 +99,43 @@
         ${fade(2.5, `<rect x="254" y="200" width="150" height="50" rx="4" fill="#fff" stroke="${B.ink}" stroke-width="2.5"/>${T(329, 222, 'Upload text', { size: 11.5, w: 700, fill: B.ink, anchor: 'middle' })}${T(329, 238, 'title · description · tags', { size: 10.5, fill: '#5d6575', anchor: 'middle' })}`)}`) },
   ] };
 
-  const DEMOS = { flat, block };
+
+  /* ---------- Reelwright: long video in, posted vertical clips out ---------- */
+  const R = { bg: '#14121c', panel: '#1e1b29', line: '#2f2a44', ink: '#ece9f5', dim: '#8f88a8', acc: '#8b5cf6', hot: '#f43f5e' };
+  const face = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e9c39b"/><circle cx="${cx - r * .35}" cy="${cy - r * .1}" r="${r * .1}" fill="#222"/><circle cx="${cx + r * .35}" cy="${cy - r * .1}" r="${r * .1}" fill="#222"/><path d="M${cx - r * .35} ${cy + r * .3} q${r * .35} ${r * .35} ${r * .7} 0" stroke="#222" stroke-width="${r * .1}" fill="none" stroke-linecap="round"/>`;
+  const game = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#243659"/><rect x="${x}" y="${y + h * .62}" width="${w}" height="${h * .38}" fill="#2f6b4f"/><rect x="${x + w * .18}" y="${y + h * .38}" width="${w * .1}" height="${h * .26}" fill="#f2b705"/><rect x="${x + w * .62}" y="${y + h * .3}" width="${w * .14}" height="${h * .34}" fill="#e64980"/><circle cx="${x + w * .82}" cy="${y + h * .18}" r="${h * .08}" fill="#fff6c2"/>`;
+  const reel = { label: 'Link', idea: 'twitch.tv/somestreamer  (live)', steps: [
+    { t: 'Paste', d: 'Paste a YouTube, Twitch or Kick link, upload a file, or point it at a stream while it is still live.',
+      s: svg(R.bg, `<rect x="56" y="46" width="368" height="178" rx="14" fill="${R.panel}" stroke="${R.line}" stroke-width="2"/>
+        ${T(240, 84, 'Paste a link, upload a file, or go live', { size: 13, w: 600, fill: R.dim, anchor: 'middle' })}
+        <rect x="82" y="102" width="316" height="42" rx="10" fill="${R.bg}" stroke="${R.acc}" stroke-width="2"/>${fade(.2, T(100, 128, 'https://twitch.tv/somestreamer', { size: 13, fill: R.ink, mono: 1 }))}
+        <g class="pulse"><rect x="340" y="113" width="46" height="20" rx="5" fill="${R.hot}"/>${T(363, 127, 'LIVE', { size: 11, w: 700, fill: '#fff', anchor: 'middle' })}</g>
+        ${['YouTube', 'Twitch', 'Kick', 'Upload'].map((n, i) => fade(.6 + i * .2, `<rect x="${100 + i * 72}" y="164" width="64" height="26" rx="13" fill="none" stroke="${R.line}" stroke-width="2"/>${T(132 + i * 72, 181, n, { size: 11, w: 600, fill: R.dim, anchor: 'middle' })}`)).join('')}`) },
+    { t: 'Transcribe', d: 'Every word is turned into text with Whisper, with timestamps, so the AI can read the whole stream.',
+      s: svg(R.bg, `<rect x="30" y="26" width="420" height="64" rx="10" fill="${R.panel}"/>${wave(44, 436, 58, 40, R.acc, 52, 3)}
+        ${[['01:12:08', "okay chat, last try, I promise"], ['01:12:15', 'no way. NO WAY he just did that'], ['01:12:19', "I'm actually shaking right now"], ['01:12:26', 'clip that, somebody clip that']].map(([ts, l], i) => fade(.3 + i * .45, `<rect x="30" y="${108 + i * 38}" width="420" height="30" rx="7" fill="${R.panel}"/>${T(44, 128 + i * 38, ts, { size: 11.5, fill: R.acc, mono: 1 })}${T(118, 128 + i * 38, l, { size: 12.5, fill: R.ink })}`)).join('')}`) },
+    { t: 'Find moments', d: 'AI reads the transcript, picks the funniest and most exciting parts and scores each clip. When the live chat goes wild, that moment gets clipped too.',
+      s: svg(R.bg, `${T(30, 34, 'chat activity', { size: 11, w: 600, fill: R.dim })}
+        <polyline class="draw" points="30,140 70,132 110,136 150,128 190,134 222,120 238,58 256,112 290,126 330,130 352,96 368,128 410,134 450,130" fill="none" stroke="${R.hot}" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="30" y="172" width="420" height="20" rx="10" fill="${R.panel}"/>${T(30, 214, '0:00', { size: 10.5, fill: R.dim, mono: 1 })}${T(450, 214, '3:42:10', { size: 10.5, fill: R.dim, mono: 1, anchor: 'end' })}
+        ${[[222, 34, 94, .6], [338, 30, 88, 1], [96, 26, 81, 1.4]].map(([x, w, sc, d]) => `<g class="pop" style="--d:${d}s"><rect x="${x}" y="170" width="${w}" height="24" rx="6" fill="${R.acc}"/><rect x="${x + w / 2 - 20}" y="226" width="40" height="24" rx="12" fill="${R.panel}" stroke="${R.acc}" stroke-width="2"/>${T(x + w / 2, 242, String(sc), { size: 12, w: 700, fill: R.ink, anchor: 'middle' })}</g>`).join('')}`) },
+    { t: 'Make clips', d: 'Each moment is cut vertical: the speaker\u2019s face is followed or split above the gameplay, every word is captioned, silences are cut and loud moments zoom in.',
+      s: svg(R.bg, `<g>${game(30, 74, 200, 112)}<rect x="168" y="140" width="56" height="40" rx="4" fill="#3a3550" stroke="#fff" stroke-width="1.5"/>${face(196, 160, 13)}</g>${T(130, 206, 'stream · 16:9', { size: 11, fill: R.dim, anchor: 'middle' })}
+        <path d="M246 130 h28 m-8 -8 l8 8 l-8 8" stroke="${R.acc}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="fade" style="--d:.3s"><rect x="296" y="14" width="134" height="238" rx="14" fill="#000" stroke="${R.line}" stroke-width="2"/>
+          <rect x="304" y="24" width="118" height="104" rx="6" fill="#3a3550"/>${face(363, 76, 30)}${game(304, 134, 118, 110)}</g>
+        ${fade(.9, `<rect x="306" y="118" width="114" height="26" rx="6" fill="rgba(0,0,0,.75)"/>${T(334, 136, 'NO', { size: 13, w: 800, fill: '#fff', anchor: 'middle' })}${T(372, 136, 'WAY', { size: 13, w: 800, fill: '#f2b705', anchor: 'middle' })}${T(400, 136, '😱', { size: 12, anchor: 'middle' })}`)}
+        ${fade(1.4, `<rect x="40" y="222" width="104" height="24" rx="12" fill="${R.panel}"/>${T(92, 238, 'silences cut', { size: 10.5, w: 600, fill: R.ink, anchor: 'middle' })}`)}${fade(1.7, `<rect x="152" y="222" width="118" height="24" rx="12" fill="${R.panel}"/>${T(211, 238, 'zoom on loud bits', { size: 10.5, w: 600, fill: R.ink, anchor: 'middle' })}`)}`) },
+    { t: 'Post', d: 'Connect YouTube, TikTok or Instagram and it posts now, on a schedule, or fully on autopilot, with captions and hashtags it writes itself.',
+      s: svg(R.bg, `${[['YouTube Shorts', 'Posted now'], ['TikTok', 'Today 6:00 pm'], ['Reels', 'Autopilot']].map(([n, w], i) => { const x = 60 + i * 130; return fade(.15 + i * .3, `<rect x="${x}" y="22" width="100" height="168" rx="12" fill="#000" stroke="${R.line}" stroke-width="2"/><rect x="${x + 6}" y="30" width="88" height="70" rx="5" fill="#3a3550"/>${face(x + 50, 64, 20)}${game(x + 6, 104, 88, 78)}
+          ${T(x + 50, 212, n, { size: 12, w: 700, fill: R.ink, anchor: 'middle' })}${T(x + 50, 230, w, { size: 11, fill: R.dim, anchor: 'middle' })}`) + check(x + 92, 28, .6 + i * .3, R.acc); }).join('')}
+        ${fade(1.6, T(240, 258, '#clips #gaming #highlights  ·  captions written for each platform', { size: 11, fill: R.dim, anchor: 'middle' }))}`) },
+  ] };
+
+  const DEMOS = { flat, block, reel };
   for (const el of document.querySelectorAll('.demo')) {
     const D = DEMOS[el.dataset.demo]; const stage = el.querySelector('.dm-stage'), desc = el.querySelector('.dm-desc'), rail = el.querySelector('.dm-steps'), typed = el.querySelector('.typed');
-    rail.innerHTML = D.steps.map((s, i) => `<button data-i="${i}"><span>0${i + 1}</span>${s.t}<i></i></button>`).join('');
+    el.querySelector('.lab').textContent = D.label || 'Idea'; rail.innerHTML = D.steps.map((s, i) => `<button data-i="${i}"><span>0${i + 1}</span>${s.t}<i></i></button>`).join('');
     let cur = -1, timer = null, started = false;
     const show = i => { cur = i; stage.innerHTML = D.steps[i].s; desc.textContent = D.steps[i].d; stage.querySelectorAll('animateMotion').forEach(a => { try { a.beginElement(); } catch {} });
       rail.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); }); };
