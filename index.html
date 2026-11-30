@@ -108,7 +108,7 @@ section { padding:150px 0 0; }
 .demo .good { opacity:0; animation:dfade .4s 1.5s forwards; }
 /* reelwright screenshots + lightbox */
 .shots { padding:10px 0 60px; } .shots .label { display:block; margin-bottom:18px; }
-.shots-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
+.shots-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
 .shot { display:block; padding:0; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:zoom-in; color:inherit; font:inherit; transition:transform .25s, border-color .25s; }
 .shot:hover { transform:translateY(-4px); border-color:rgba(255,212,59,.5); }
 .shot .bar { display:flex; gap:5px; padding:9px 11px; border-bottom:1px solid var(--line); } .shot .bar i { width:8px; height:8px; border-radius:50%; background:rgba(239,232,220,.18); }
@@ -116,6 +116,12 @@ section { padding:150px 0 0; }
 .shot .cap { display:block; padding:12px 14px 14px; font-size:13.5px; color:var(--dim); line-height:1.45; } .shot .cap b { display:block; color:var(--text); font-weight:500; font-size:14.5px; margin-bottom:2px; }
 .lightbox { position:fixed; inset:0; z-index:200; background:rgba(8,7,6,.9); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; flex-direction:column; gap:14px; padding:40px; cursor:zoom-out; }
 .lightbox.on { display:flex; } .lightbox img { max-width:min(1200px, 100%); max-height:82vh; border-radius:12px; border:1px solid var(--line); box-shadow:0 40px 100px rgba(0,0,0,.6); } .lightbox p { color:var(--dim); font-size:14.5px; }
+/* end-product clips */
+.final { display:flex; gap:20px; align-items:center; margin:26px 0 22px; }
+.final .vid { position:relative; flex:none; width:132px; aspect-ratio:9/16; padding:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#000; cursor:pointer; box-shadow:0 20px 40px rgba(0,0,0,.45); }
+.final video { width:100%; height:100%; object-fit:cover; display:block; }
+.final .snd { position:absolute; right:7px; bottom:7px; width:26px; height:26px; border-radius:50%; background:rgba(0,0,0,.6); display:grid; place-items:center; font-size:12px; }
+.final p { color:var(--dim); font-size:14.5px; margin-top:6px; max-width:300px; }
 /* experience */
 .xp { border-top:1px solid var(--line); }
 .xp .row { display:grid; grid-template-columns:140px 1fr 1.2fr; gap:40px; padding:34px 0; border-bottom:1px solid var(--line); align-items:baseline; }
@@ -208,7 +214,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <div class="links-row"><a class="pill solid" href="https://github.com/topmark-studios/reelwright" target="_blank" rel="noopener">Source code ↗</a></div>
     </div>
   </article>
-  <div class="shots rv"><span class="label">Inside Reelwright · the real app</span><div class="shots-grid"><button class="shot" data-src="assets/rw-create.jpg" data-cap="Create: Paste a link or drop a file, choose layout and shape."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-create.jpg" alt="Reelwright Create page" loading="lazy"><span class="cap"><b>Create</b>Paste a link or drop a file, choose layout and shape.</span></button><button class="shot" data-src="assets/rw-creations.jpg" data-cap="My creations: Every video and its clips, with scores and downloads."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-creations.jpg" alt="Reelwright My creations page" loading="lazy"><span class="cap"><b>My creations</b>Every video and its clips, with scores and downloads.</span></button><button class="shot" data-src="assets/rw-schedule.jpg" data-cap="Schedule: Connected accounts, scheduled posts and autopilot."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-schedule.jpg" alt="Reelwright Schedule page" loading="lazy"><span class="cap"><b>Schedule</b>Connected accounts, scheduled posts and autopilot.</span></button><button class="shot" data-src="assets/rw-pricing.jpg" data-cap="Pricing: Free and Pro plans, paid through Gumroad."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-pricing.jpg" alt="Reelwright Pricing page" loading="lazy"><span class="cap"><b>Pricing</b>Free and Pro plans, paid through Gumroad.</span></button></div></div>
+  <div class="shots rv"><span class="label">Inside Reelwright · the real app</span><div class="shots-grid"><button class="shot" data-src="assets/rw-create.jpg" data-cap="Create: Paste a link or drop a file, choose layout and shape."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-create.jpg" alt="Reelwright Create page" loading="lazy"><span class="cap"><b>Create</b>Paste a link or drop a file, choose layout and shape.</span></button><button class="shot" data-src="assets/rw-schedule.jpg" data-cap="Schedule: Connected accounts, scheduled posts and autopilot."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-schedule.jpg" alt="Reelwright Schedule page" loading="lazy"><span class="cap"><b>Schedule</b>Connected accounts, scheduled posts and autopilot.</span></button><button class="shot" data-src="assets/rw-pricing.jpg" data-cap="Pricing: Free and Pro plans, paid through Gumroad."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-pricing.jpg" alt="Reelwright Pricing page" loading="lazy"><span class="cap"><b>Pricing</b>Free and Pro plans, paid through Gumroad.</span></button></div></div>
 
   <article class="proj flip rv">
     <div class="media"><div class="demo " data-demo="flat"><div class="dm-top"><span class="lab">Idea</span><span class="dm-idea"><span class="typed"></span><i class="caret"></i></span></div><div class="dm-stage"></div><p class="dm-desc"></p><div class="dm-steps"></div></div></div>
@@ -218,6 +224,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <p>A Windows app that makes <b>2D paper-cutout cartoons</b>. Type an idea and it writes the script, records a narrator, animates every scene, checks that nothing passes through anything, and renders a video ready to upload.</p>
       <p>I designed the whole pipeline and <b>wrote significant parts of the engine in JavaScript</b>: scene timing, character animation and the frame checks. I used an AI coding assistant to move faster, and tested every version until the videos stopped looking "AI-made".</p>
       <div class="facts"><div><span>Format</span><b>9:16 or 16:9</b></div><div><span>Length</span><b>2–3 minutes</b></div><div><span>Drawn</span><b>On PC or GitHub</b></div></div>
+      <div class="final"><button class="vid" aria-label="Play with sound"><video src="assets/clip-flatreels.mp4" poster="assets/clip-flatreels.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="snd">🔇</span></button><div><span class="label">End product</span><p>8 seconds of a real FlatReels video, exactly as the app made it. Tap it for sound.</p></div></div>
       <div class="tags"><span>JavaScript</span><span>Canvas 2D</span><span>Text-to-speech</span><span>Cloud rendering</span></div>
       <div class="links-row"><a class="pill solid" href="https://github.com/ohkelper/topmark-studios/releases/latest" target="_blank" rel="noopener">Download ↗</a><a class="pill" href="https://github.com/ohkelper/topmark-studios" target="_blank" rel="noopener">Source code ↗</a></div>
     </div>
@@ -231,6 +238,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <p>The 3D sister app: <b>short comedy and explainer videos</b> starring original blocky characters, with voiced dialogue, lip-sync, walking paths, camera framing and lighting, all generated from one sentence.</p>
       <p>The hard part was making it believable: characters that never clip through furniture, cameras that keep faces on screen, and hands that actually hold things. <b>I worked on the engine code myself in JavaScript with three.js</b>, alongside an AI assistant.</p>
       <div class="facts"><div><span>Format</span><b>9:16 Shorts</b></div><div><span>Length</span><b>60–80 seconds</b></div><div><span>World</span><b>Real-time 3D</b></div></div>
+      <div class="final"><button class="vid" aria-label="Play with sound"><video src="assets/clip-blockreels.mp4" poster="assets/clip-blockreels.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="snd">🔇</span></button><div><span class="label">End product</span><p>8 seconds of a real BlockReels Short, exactly as the app made it. Tap it for sound.</p></div></div>
       <div class="tags"><span>JavaScript</span><span>three.js</span><span>Pathfinding</span><span>Collision checks</span></div>
       <div class="links-row"><a class="pill solid" href="https://github.com/ohkelper/topmark-studios/releases/latest" target="_blank" rel="noopener">Download ↗</a><a class="pill" href="https://github.com/ohkelper/topmark-studios" target="_blank" rel="noopener">Source code ↗</a></div>
     </div>
@@ -293,6 +301,11 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const nav = document.getElementById('nav'); addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive:true });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.12 });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+<script>
+document.querySelectorAll('.final .vid').forEach(b => b.onclick = () => { const v = b.querySelector('video'), on = v.muted;
+  document.querySelectorAll('.final video').forEach(o => { o.muted = true; o.parentElement.querySelector('.snd').textContent = '🔇'; });
+  if (on) { v.muted = false; v.currentTime = 0; v.play(); b.querySelector('.snd').textContent = '🔊'; } });
 </script>
 <div class="lightbox" id="lb"><img alt=""><p></p></div>
 <script>
