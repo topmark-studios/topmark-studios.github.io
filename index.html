@@ -96,10 +96,10 @@ section { padding:150px 0 0; }
 .demo .sweep { animation:sweep 3.6s linear forwards; } @keyframes sweep { to { transform:translateX(358px); } }
 .demo .walk { animation:walk 2.4s cubic-bezier(.3,.6,.3,1) forwards; } @keyframes walk { 0% { transform:translateX(-200px); } 20%,40%,60%,80% { translate:0 -4px; } 100% { transform:none; } }
 .demo .cam { transform-origin:center; animation:cam 3.4s ease-in-out forwards; } @keyframes cam { 40% { transform:none; } 100% { transform:scale(.62) translate(-10px, 8px); } }
-.demo .pop { opacity:0; animation:pop .4s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:var(--d); } @keyframes pop { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:none; } }
+.demo .pop { transform-origin:center; opacity:0; animation:pop .4s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:var(--d); } @keyframes pop { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:none; } }
 .demo .strip { animation:strip 4s linear forwards; } @keyframes strip { to { transform:translateX(-220px); } }
 .demo .grow { transform-origin:left; animation:grow 2.2s ease-in-out forwards; transform:scaleX(0); } @keyframes grow { to { transform:scaleX(1); } }
-.demo .mouth { animation:mouth .22s ease-in-out infinite alternate; animation-delay:var(--d); } @keyframes mouth { from { transform:scaleY(.4); } to { transform:scaleY(1.8); } }
+.demo .mouth { transform-origin:center; animation:mouth .22s ease-in-out infinite alternate; animation-delay:var(--d); } @keyframes mouth { from { transform:scaleY(.4); } to { transform:scaleY(1.8); } }
 .demo .trail { stroke-dashoffset:200; animation:trail 2.6s ease forwards; } @keyframes trail { to { stroke-dashoffset:0; } }
 .demo .shift { animation:shift .8s 1.2s ease forwards; } @keyframes shift { to { transform:translate(22px, 12px); } }
 .demo .bad { animation:bad .4s 1.2s forwards; } @keyframes bad { to { opacity:0; } }

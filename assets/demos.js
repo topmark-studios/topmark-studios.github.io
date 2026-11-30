@@ -9,7 +9,7 @@
   // waveform: bars that pulse like speech
   const wave = (x0, x1, y, h, color, n, seed = 1) => { let s = ''; for (let i = 0; i < n; i++) { const r = Math.abs(Math.sin(i * 1.7 + seed) * Math.cos(i * 0.6 + seed * 2)); const bh = 6 + r * h; const x = x0 + i * (x1 - x0) / n;
     s += `<rect class="bar" style="--d:${(i % 7) * 0.09}s" x="${x.toFixed(1)}" y="${(y - bh / 2).toFixed(1)}" width="${((x1 - x0) / n * 0.55).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${color}"/>`; } return s; };
-  const check = (x, y, d, c = '#2f9e44') => `<g class="pop" style="--d:${d}s;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="11" fill="${c}"/><path d="M${x - 5} ${y} l4 4 l7 -8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const check = (x, y, d, c = '#2f9e44') => `<g class="pop" style="--d:${d}s"><circle cx="${x}" cy="${y}" r="11" fill="${c}"/><path d="M${x - 5} ${y} l4 4 l7 -8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 
   /* ---------- FlatReels: a paper cut-out character ---------- */
   const cutout = (x, y, shirt = F.acc, hat = true) => { const parts = (st, sw) => `
@@ -80,7 +80,7 @@
         ${fade(2.8, T(64, 226, '→ Dad walks to the stove, Maya points', { size: 11, fill: '#5d6575', mono: 1 }))}`) },
     { t: 'Voices', d: 'Every character gets their own voice. Mouth movements are generated from the audio, so the lip-sync matches each word.',
       s: svg(B.bg, `${[['Dad', '#2e7dff', 2], ['Maya', '#e64980', 5], ['Grandma', '#2f9e44', 8]].map(([n, c, seed], i) => { const y = 58 + i * 74; return `<rect x="30" y="${y - 30}" width="420" height="60" rx="4" fill="#fff" stroke="${B.ink}" stroke-width="2"/>
-        <rect x="44" y="${y - 18}" width="28" height="26" rx="3" fill="#e9c39b" stroke="${B.ink}" stroke-width="1.5"/><rect class="mouth" style="--d:${i * .15}s;transform-origin:58px ${y + 1}px" x="52" y="${y - 2}" width="12" height="6" rx="2" fill="#7a2f2f"/>
+        <rect x="44" y="${y - 18}" width="28" height="26" rx="3" fill="#e9c39b" stroke="${B.ink}" stroke-width="1.5"/><rect x="50" y="${y - 11}" width="4" height="5" rx="1" fill="${B.ink}"/><rect x="62" y="${y - 11}" width="4" height="5" rx="1" fill="${B.ink}"/><rect class="mouth" style="--d:${i * .15}s" x="52" y="${y - 2}" width="12" height="6" rx="2" fill="#7a2f2f"/>
         ${T(84, y + 5, n, { size: 12.5, w: 700, fill: c })}${wave(150, 436, y, 34, c, 40, seed)}`; }).join('')}`) },
     { t: '3D scene', d: 'A 3D set is built, characters find their way around furniture with A* pathfinding, and the camera keeps every face on screen. Built on three.js.',
       s: svg(B.bg, `${room()}<path d="${path}" fill="none" stroke="${B.acc}" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" class="trail"/>
