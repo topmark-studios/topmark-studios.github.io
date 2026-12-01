@@ -134,6 +134,13 @@ section { padding:150px 0 0; }
 .prod li { display:flex; gap:14px; align-items:flex-start; } .prod img { width:38px; height:38px; border-radius:9px; flex:none; }
 .prod b { display:block; font-weight:500; } .prod span { color:var(--dim); font-size:14px; line-height:1.45; }
 .soon { margin-top:auto; align-self:flex-start; border:1px dashed var(--line); border-radius:999px; padding:8px 16px; font-size:13px; color:var(--dim); }
+/* buy me a coffee (very last) */
+.coffee-sec { padding:0 40px 90px; display:flex; justify-content:center; }
+.coffee-card { display:block; width:min(760px, 100%); border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--card); transition:transform .25s, border-color .25s; }
+.coffee-card:hover { transform:translateY(-4px); border-color:rgba(255,90,46,.55); }
+.coffee-card img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+.coffee-card .cta { display:flex; justify-content:space-between; gap:12px; padding:16px 22px; color:var(--dim); font-size:15px; border-top:1px solid var(--line); }
+.coffee-card .cta b { color:var(--text); font-weight:500; } .coffee-card:hover .cta b { color:var(--orange); }
 /* experience */
 .xp { border-top:1px solid var(--line); }
 .xp .row { display:grid; grid-template-columns:140px 1fr 1.2fr; gap:40px; padding:34px 0; border-bottom:1px solid var(--line); align-items:baseline; }
@@ -179,7 +186,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 .rv.in { opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; } }
 @media (max-width:980px) {
-  .wrap { padding:0 22px; } nav .links { display:none; } .mark, nav .pill { white-space:nowrap; } nav .pill { margin-left:auto; padding:8px 14px; font-size:13px; } .hero .meta { gap:18px; } .hero .meta div { min-width:40%; } .hero { padding:120px 22px 10px; } .contact { padding:120px 22px 90px; } .hero .top { flex-direction:column; align-items:flex-start; }
+  .wrap { padding:0 22px; } nav .links { display:none; } .mark, nav .pill { white-space:nowrap; } nav .pill { margin-left:auto; padding:8px 14px; font-size:13px; } .hero .meta { gap:18px; } .hero .meta div { min-width:40%; } .hero { padding:120px 22px 10px; } .coffee-sec { padding:0 22px 70px; } .coffee-card .cta { flex-direction:column; } .contact { padding:120px 22px 90px; } .hero .top { flex-direction:column; align-items:flex-start; }
   .head, .proj, .about, .xp .row { grid-template-columns:1fr; gap:30px; } .xp .row { gap:10px; } .proj.flip .media { order:0; } .media .phone { display:none; }
   .steps, .skills, .studio-grid { grid-template-columns:1fr; } .shots-grid { grid-template-columns:1fr 1fr; } .step { border-right:0; border-bottom:1px solid var(--line); padding:28px 0 !important; }
   .facts { grid-template-columns:1fr 1fr; } section { padding-top:100px; }
@@ -330,6 +337,13 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
   <p class="rv">Questions, ideas or collaboration: call or message me, find me on GitHub, or try the apps yourself.</p>
   <a class="phone-big rv" href="tel:+923114402638">0311 4402638</a>
   <div class="links-row rv"><a class="pill solid" href="https://wa.me/923114402638" target="_blank" rel="noopener">WhatsApp ↗</a><a class="pill" href="https://github.com/ohkelper" target="_blank" rel="noopener">GitHub ↗</a><a class="pill" href="https://github.com/ohkelper/topmark-studios/releases/latest" target="_blank" rel="noopener">Download the apps ↗</a></div>
+</section>
+
+<section class="coffee-sec wrap rv">
+  <a class="coffee-card" href="https://exterity.gumroad.com/l/coffee" target="_blank" rel="noopener">
+    <img src="assets/coffee-cover.jpg" alt="Buy me a coffee: help keep FlatReels and BlockReels free" loading="lazy">
+    <span class="cta">Enjoying my work? <b>Buy me a coffee ↗</b></span>
+  </a>
 </section>
 
 <footer><div class="wrap"><span>© <span id="yr"></span> TopMark Studios · Maaz</span><a href="#top">Back to top ↑</a></div></footer>
