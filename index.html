@@ -7,7 +7,7 @@
 <meta name="description" content="Maaz builds tools that turn ideas and streams into finished videos: Reelwright, FlatReels and BlockReels, under TopMark Studios.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root { --bg:#0e0d0b; --bg2:#161511; --card:#1b1a16; --line:rgba(239,232,220,.12); --text:#efe8dc; --dim:rgba(239,232,220,.58); --orange:#ff5a2e; --blue:#2e7dff;
   --serif:'Instrument Serif', Georgia, serif; --sans:Inter, 'Segoe UI', system-ui, sans-serif; }
@@ -19,7 +19,12 @@ a { color:inherit; text-decoration:none; }
 img { display:block; max-width:100%; }
 .wrap { max-width:1280px; margin:0 auto; padding:0 40px; }
 .serif { font-family:var(--serif); font-weight:400; }
-.label { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); }
+.label { font:500 12px 'JetBrains Mono', Consolas, monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
+/* ponytail.dev-style touches: glyph background, ASCII name, decoding headings */
+#glyphs { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.045; }
+.ascii-h1 { position:relative; } .ascii-h1 canvas { display:block; width:100%; height:auto; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.head .label b { color:var(--orange); font-weight:600; margin-right:10px; }
 /* nav */
 nav { position:fixed; top:0; left:0; right:0; z-index:50; transition:background .3s, border-color .3s; border-bottom:1px solid transparent; }
 nav.solid { background:rgba(14,13,11,.82); backdrop-filter:blur(14px); border-bottom-color:var(--line); }
@@ -194,6 +199,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </style>
 </head>
 <body>
+<canvas id="glyphs" aria-hidden="true"></canvas>
 
 <nav id="nav"><div class="wrap">
   <a class="mark" href="#top"><img src="assets/mark.svg" alt="">TopMark Studios</a>
@@ -203,7 +209,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 
 <header class="hero wrap" id="top">
   <div class="top">
-    <h1 class="rv">Maaz<i>.</i></h1>
+    <h1 class="rv ascii-h1" style="flex:1;max-width:760px"><span class="sr">Maaz.</span><canvas id="ascii" aria-hidden="true"></canvas></h1>
     <div class="intro rv">
       <span class="label">Software Developer · TopMark Studios</span>
       <p style="margin-top:14px">I build engines that turn <em>ideas and streams</em> into finished videos.</p>
@@ -218,7 +224,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </header>
 
 <section id="studio"><div class="wrap">
-  <div class="head rv"><span class="label">TopMark Studios</span><h2>A one-person studio, <i>for now.</i></h2></div>
+  <div class="head rv"><span class="label"><b>01</b>TopMark Studios</span><h2>A one-person studio, <i>for now.</i></h2></div>
   <div class="studio-grid rv">
     <div class="sg big">
       <span class="label">What it is</span>
@@ -244,7 +250,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="head rv"><span class="label">Selected work · 01—03</span><h2>Things I've built, <i>shipped and used.</i></h2></div>
+  <div class="head rv"><span class="label"><b>02</b>Selected work</span><h2>Things I've built, <i>shipped and used.</i></h2></div>
 
   <article class="proj rv">
     <div class="media"><div class="demo violet" data-demo="reel"><div class="dm-top"><span class="lab">Link</span><span class="dm-idea"><span class="typed"></span><i class="caret"></i></span></div><div class="dm-stage"></div><p class="dm-desc"></p><div class="dm-steps"></div></div></div>
@@ -290,7 +296,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="head rv"><span class="label">Experience</span><h2>Where I build <i>and break things.</i></h2></div>
+  <div class="head rv"><span class="label"><b>03</b>Experience</span><h2>Where I build <i>and break things.</i></h2></div>
   <div class="xp rv">
     <div class="row"><div class="when">Now</div><div><h4>Founder &amp; Software Developer</h4><span class="org">TopMark Studios</span></div><p>My own label. I design, build and release Reelwright (Python), FlatReels and BlockReels (JavaScript).</p></div>
     <div class="row"><div class="when">2022 – 2025</div><div><h4>Beta Tester · Quality Assurance</h4><span class="org">CM Client</span></div><p>I tested pre-release builds before they reached players, actively hunting for bugs and reporting them with clear steps so the developers could reproduce and fix them.</p></div>
@@ -298,7 +304,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </div></section>
 
 <section id="process"><div class="wrap">
-  <div class="head rv"><span class="label">How I work</span><h2>Taste first, <i>then tools.</i></h2></div>
+  <div class="head rv"><span class="label"><b>04</b>How I work</span><h2>Taste first, <i>then tools.</i></h2></div>
   <div class="steps rv">
     <div class="step"><div class="n">1</div><h4>Start from the viewer</h4><p>What would make someone watch to the end? I cut anything slow, even work that took days.</p><q>Funny, fast, and unlike anything else.</q></div>
     <div class="step"><div class="n">2</div><h4>Set hard rules</h4><p>Quality is written down: no clipping, original characters only, indoor scenes always have a ceiling.</p><q>Zero clipping. Every frame.</q></div>
@@ -308,7 +314,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="head rv"><span class="label">Skills</span><h2>What I bring <i>to a project.</i></h2></div>
+  <div class="head rv"><span class="label"><b>05</b>Skills</span><h2>What I bring <i>to a project.</i></h2></div>
   <div class="skills rv">
     <div class="skill"><span class="i">(01)</span><h4>Product design</h4><p>Deciding what to build, for whom, and what to leave out. Two apps, each with a clear purpose.</p></div>
     <div class="skill"><span class="i">(02)</span><h4>Python &amp; JavaScript</h4><p>Python for Reelwright: a video engine, a web server, accounts, payments and social posting. JavaScript for the FlatReels and BlockReels engines: canvas, three.js and Node.js. I also pair with AI to move faster.</p></div>
@@ -366,5 +372,6 @@ document.querySelectorAll('.shot').forEach(b => b.onclick = () => { lb.querySele
 lb.onclick = () => lb.classList.remove('on'); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 </script>
 <script src="assets/demos.js"></script>
+<script src="assets/glyphs.js"></script>
 </body>
 </html>
