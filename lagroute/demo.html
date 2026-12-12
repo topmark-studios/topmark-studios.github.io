@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lagroute demo · simulated</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23257de0'/%3E%3Cpath fill='%23fff' d='M9 19h3v5H9zM14 14h3v10h-3zM19 9h3v15h-3z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f4f5f7; --surface: #ffffff; --sunken: #f4f5f7;
+    --ink: #191919; --ink-2: #5f6570; --ink-3: #8a909a;
+    --line: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,.10);
+    --accent: #257de0; --accent-ink: #1b64be; --accent-wash: #eaf2fd;
+    --series-used: #257de0; --series-direct: #666666;
+    --good: #0aac23; --good-ink: #006c10; --warn: #fbb315; --bad: #f18a59; --crit: #dc3c3d;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface: #191919; --sunken: #111111;
+      --ink: #efefef; --ink-2: #a3a3a3; --ink-3: #7a7a7a;
+      --line: #303030; --axis: #474747; --ring: rgba(255,255,255,.10);
+      --accent: #338ced; --accent-ink: #6aabf1; --accent-wash: #16243a;
+      --series-used: #338ced; --series-direct: #9c9c9c;
+      --good-ink: #53c556;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 20px 56px; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* top bar */
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  .brand svg { width: 28px; height: 28px; }
+  .server { color: var(--ink-2); font-size: 13px; padding: 3px 10px; border: 1px solid var(--ring); border-radius: 999px; background: var(--surface); }
+  @media (max-width: 520px) { .server { display: none; } }
+  .live { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 22%, transparent); }
+  .dot.off { background: var(--crit); box-shadow: 0 0 0 3px color-mix(in srgb, var(--crit) 22%, transparent); }
+  .dot.wait { background: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 22%, transparent); }
+
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; box-shadow: var(--shadow); }
+  .pad { padding: 20px; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  h2 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 10px; letter-spacing: .01em; }
+
+  /* hero */
+  .hero { display: flex; flex-direction: column; gap: 6px; }
+  .pingrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .ping { font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+  .ping small { font-size: 20px; font-weight: 600; color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+           padding: 4px 10px; border-radius: 999px; background: var(--sunken); border: 1px solid var(--ring); }
+  .badge svg { width: 12px; height: 12px; flex: none; }
+  .via { color: var(--ink-2); }
+  .via strong { color: var(--ink); font-weight: 600; }
+  .delta { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--good-ink); display: flex; align-items: center; gap: 6px; }
+  .delta.neutral { color: var(--ink-2); font-weight: 500; }
+  .skeleton { display: inline-block; width: 140px; height: 52px; border-radius: 10px;
+              background: linear-gradient(90deg, var(--sunken), var(--line), var(--sunken)); background-size: 200% 100%;
+              animation: shimmer 1.4s ease-in-out infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+  /* play */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+  .num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+         background: var(--accent-wash); color: var(--accent-ink); }
+  .step-title { font-weight: 600; }
+  .step-sub { color: var(--ink-2); font-size: 13px; }
+  .address { display: flex; gap: 8px; margin-top: 6px; }
+  .address code { flex: 1; font: 600 18px/1 ui-monospace, Consolas, monospace; padding: 10px 12px; border-radius: 8px;
+                  background: var(--sunken); border: 1px solid var(--ring); user-select: all; }
+  .btn { border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer; background: var(--accent); color: #fff; }
+  .btn:hover { filter: brightness(1.06); }
+  .btn.ghost { background: transparent; color: var(--accent-ink); border: 1px solid var(--ring); }
+  .btn.ghost:hover { background: var(--accent-wash); filter: none; }
+  .btn:disabled { opacity: .55; cursor: default; filter: none; }
+  .game { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: var(--sunken); font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .game.on { background: color-mix(in srgb, var(--good) 12%, var(--surface)); }
+
+  /* banner */
+  .banner { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; margin-bottom: 16px;
+            border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); }
+  .banner p { margin: 0; flex: 1; }
+
+  /* chart */
+  .chart-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chart-head h2 { margin: 0; }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--ink-2); margin-left: auto; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 16px; height: 0; border-top: 2px solid var(--series-used); }
+  .legend i.direct { border-top: 2px dashed var(--series-direct); }
+  .chart { position: relative; height: 190px; }
+  .chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .chart svg:focus-visible { outline-offset: 4px; }
+  .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); font-size: 14px; text-align: center; padding: 0 20px; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--ring); border-radius: 8px;
+         padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12); white-space: nowrap; transform: translate(-50%, -100%); }
+  .tip .t { color: var(--ink-2); margin-bottom: 4px; }
+  .tip .r { display: flex; align-items: center; gap: 8px; }
+  .tip .r b { min-width: 52px; }
+  .tip i { width: 12px; border-top: 2px solid var(--series-used); }
+  .tip i.direct { border-top-style: dashed; border-color: var(--series-direct); }
+  details.table { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+  details.table summary { cursor: pointer; }
+  details.table table { margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  details.table td, details.table th { padding: 3px 14px 3px 0; text-align: left; }
+
+  /* routes */
+  .routes-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .routes-head h2 { margin: 0; }
+  .hint { color: var(--ink-3); font-size: 13px; margin: 0 0 12px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(80px, 34%) 64px; gap: 12px; align-items: center;
+         padding: 12px 14px; border: 1px solid var(--ring); border-radius: 10px; cursor: pointer; background: var(--surface); }
+  .opt:hover { background: var(--sunken); }
+  .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-wash); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt input { margin: 0; width: 16px; height: 16px; accent-color: var(--accent); }
+  .opt .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .opt .sub { color: var(--ink-2); font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-ink); }
+  .bar { height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; border: 1px solid var(--ring); }
+  .bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .4s ease; }
+  .ms { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ms.na { color: var(--ink-3); font-weight: 500; font-size: 13px; }
+  .fail { color: var(--crit); font-size: 13px; }
+  @media (max-width: 520px) { .opt { grid-template-columns: 20px minmax(0,1fr) 56px; } .opt .bar { display: none; } }
+  .routes-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .meta { color: var(--ink-3); font-size: 13px; }
+  .notice { font-size: 13px; color: var(--ink-2); margin-top: 10px; min-height: 1.5em; }
+
+  /* help */
+  .help { margin-top: 16px; }
+  .help details { border-top: 1px solid var(--line); }
+  .help details:first-of-type { border-top: 0; }
+  .help summary { cursor: pointer; padding: 14px 20px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+  .help summary::-webkit-details-marker { display: none; }
+  .help summary::after { content: "+"; color: var(--ink-3); font-weight: 500; }
+  .help details[open] summary::after { content: "–"; }
+  .help p { margin: 0; padding: 0 20px 16px; color: var(--ink-2); }
+  footer { margin-top: 20px; text-align: center; color: var(--ink-3); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="var(--accent)"/><path fill="#fff" d="M9 19h3v5H9zM14 14h3v10h-3zM19 9h3v15h-3z"/></svg>
+      lagroute
+    </div>
+    <span class="server" id="server">Minemen AS</span>
+    <span class="live"><span class="dot wait" id="liveDot"></span><span id="liveText">Starting</span></span>
+  </div>
+
+  <div class="banner" id="banner" hidden role="status">
+    <p id="bannerText"></p>
+    <button class="btn ghost" id="bannerAction">Use Automatic</button>
+  </div>
+
+  <div class="grid">
+    <section class="card pad hero" aria-labelledby="h-ping">
+      <h2 id="h-ping">Your ping</h2>
+      <div class="pingrow" aria-live="polite">
+        <span class="ping" id="ping"><span class="skeleton" aria-label="Measuring"></span></span>
+        <span class="badge" id="quality" hidden></span>
+      </div>
+      <div class="via" id="via">Measuring every route…</div>
+      <div class="delta neutral" id="delta"></div>
+    </section>
+
+    <section class="card pad" aria-labelledby="h-play">
+      <h2 id="h-play">How to play</h2>
+      <ol class="steps">
+        <li><span class="num">1</span>
+          <div>
+            <div class="step-title">Add this server in Minecraft</div>
+            <div class="address"><code id="address">localhost</code><button class="btn" id="copy">Copy</button></div>
+          </div>
+        </li>
+        <li><span class="num">2</span>
+          <div>
+            <div class="step-title">Join it</div>
+            <div class="step-sub">lagroute picks the fastest route for you automatically.</div>
+          </div>
+        </li>
+      </ol>
+      <div class="game" id="game" aria-live="polite">Not in a game yet</div>
+    </section>
+  </div>
+
+  <section class="card pad" aria-labelledby="h-chart" style="margin-bottom:16px">
+    <div class="chart-head">
+      <h2 id="h-chart">Ping over time</h2>
+      <div class="legend" id="legend">
+        <span><i></i>Route in use</span>
+        <span><i class="direct"></i>Normal route</span>
+      </div>
+    </div>
+    <div class="chart" id="chart">
+      <svg id="svg" role="img" tabindex="0" aria-label="Ping over time chart. Use left and right arrow keys to read values."></svg>
+      <div class="empty" id="empty">The chart fills in as lagroute re-checks your routes every minute.</div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <details class="table">
+      <summary>Show as table</summary>
+      <table><thead><tr><th>Time</th><th>Route in use</th><th>Normal route</th></tr></thead><tbody id="histTable"></tbody></table>
+    </details>
+  </section>
+
+  <section class="card pad" aria-labelledby="h-routes">
+    <div class="routes-head">
+      <h2 id="h-routes">Routes</h2>
+      <span class="meta" id="meta"></span>
+    </div>
+    <p class="hint">Automatic is best for most players. Pick a route yourself only to compare.</p>
+    <fieldset id="routes"><legend class="sr-only">Choose a route</legend></fieldset>
+    <div class="routes-foot">
+      <span class="notice" id="notice" aria-live="polite"></span>
+      <button class="btn ghost" id="recheck">Check now</button>
+    </div>
+  </section>
+
+  <section class="card help" aria-label="Help">
+    <details>
+      <summary>How do I add the server in Minecraft?</summary>
+      <p>Open Multiplayer, click Add Server, type <b>localhost</b> as the Server Address, click Done, then join it. Keep lagroute running in the tray (next to the clock) while you play.</p>
+    </details>
+    <details>
+      <summary>Why is it using my normal route?</summary>
+      <p>lagroute only uses a relay when it's actually faster. If your normal route wins, you play exactly as you would without lagroute. That's expected when there are no relays yet, or when your internet provider already has a good path.</p>
+    </details>
+    <details>
+      <summary>My ping didn't change after switching</summary>
+      <p>A new route applies the next time you join. If you're already in a game, leave and rejoin.</p>
+    </details>
+    <details>
+      <summary>Is it safe? Can I get banned?</summary>
+      <p>lagroute only forwards your connection, like a VPN for one server. When you play through a shared relay, the server sees the relay's IP address, and several players on one IP can look like alt accounts to some anti-cheats. If you're worried, choose "Normal route" above.</p>
+    </details>
+  </section>
+
+  <footer id="footer">Quit lagroute from its tray icon.</footer>
+</main>
+
+<!-- Demo copy of lagroute/cmd/client/ui.html; demo.js simulates the app. -->
+<script src="demo.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const KIND = { direct: "Your normal route", relay: "Relay server", multipath: "Multipath: several relays at once" };
+let state = null, hoverIdx = null, pending = false;
+
+// Ping quality: icon + label, never color alone.
+function quality(ms) {
+  if (ms < 0) return null;
+  if (ms <= 80)  return { label: "Great", color: "var(--good)", shape: '<circle cx="6" cy="6" r="5"/>' };
+  if (ms <= 140) return { label: "Okay",  color: "var(--warn)", shape: '<path d="M6 1l5 9.5H1z"/>' };
+  return               { label: "High",  color: "var(--bad)",  shape: '<rect x="1.5" y="1.5" width="9" height="9" rx="1"/>' };
+}
+function badge(el, ms) {
+  const q = quality(ms);
+  el.hidden = !q;
+  if (!q) return;
+  el.innerHTML = `<svg viewBox="0 0 12 12" fill="${q.color}" aria-hidden="true">${q.shape}</svg>`;
+  el.append(q.label);
+}
+
+function ago(ms) {
+  const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+  return s < 5 ? "just now" : s < 60 ? `${s}s ago` : `${Math.round(s / 60)} min ago`;
+}
+function duration(since) {
+  const m = Math.floor((Date.now() - new Date(since)) / 60000);
+  return m < 1 ? "just started" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+}
+const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("address").textContent); $("copy").textContent = "Copied ✓"; }
+  catch { getSelection().selectAllChildren($("address")); $("copy").textContent = "Press Ctrl+C"; }
+  setTimeout(() => $("copy").textContent = "Copy", 1600);
+};
+$("recheck").onclick = async () => {
+  $("recheck").disabled = true;
+  await fetch("/api/recheck", { method: "POST" }).catch(() => {});
+  setTimeout(refresh, 300);
+};
+$("bannerAction").onclick = () => pin("");
+
+async function pin(route) {
+  pending = true;
+  try {
+    const r = await fetch("/api/route", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ route }) });
+    if (!r.ok) throw 0;
+    const inGame = state && state.games && state.games.length;
+    $("notice").textContent = (route ? `Using ${route === "direct" ? "your normal route" : route}.` : "Back to Automatic.") +
+      (inGame ? " Rejoin the server to switch your current game." : " Applies the next time you join.");
+  } catch { $("notice").textContent = "Couldn't change the route. Is lagroute still running?"; }
+  pending = false;
+  refresh();
+}
+
+function render(s) {
+  state = s;
+  $("server").textContent = "Minemen AS · " + s.server.replace(/:25565$/, "");
+  $("address").textContent = s.address;
+
+  const active = s.routes.find(r => r.active);
+  const direct = s.routes.find(r => r.kind === "direct");
+  const measuring = s.checking && !s.checked;
+
+  // live indicator
+  const dot = $("liveDot");
+  if (measuring) { dot.className = "dot wait"; $("liveText").textContent = "Measuring"; }
+  else if (active && active.median >= 0) { dot.className = "dot"; $("liveText").textContent = "Running"; }
+  else { dot.className = "dot off"; $("liveText").textContent = "No route"; }
+
+  // hero
+  if (active && active.median >= 0) {
+    $("ping").innerHTML = "";
+    $("ping").append(String(active.median));
+    const u = document.createElement("small"); u.textContent = "ms"; $("ping").append(u);
+    badge($("quality"), active.median);
+    const via = $("via"); via.replaceChildren();
+    if (active.kind === "direct") via.append("Normal route");
+    else { via.append("via "); const b = document.createElement("strong"); b.textContent = active.name; via.append(b); }
+    via.append(s.pinned ? " · chosen by you" : " · Automatic");
+
+    const d = $("delta");
+    if (active.kind !== "direct" && direct && direct.median > active.median) {
+      d.className = "delta";
+      d.textContent = `▼ ${direct.median - active.median} ms faster than your normal route`;
+    } else if (active.kind === "direct") {
+      d.className = "delta neutral";
+      d.textContent = s.routes.some(r => r.kind !== "direct")
+        ? "Your normal route is the fastest right now."
+        : "No relays are available yet, so you're on your normal route.";
+    } else {
+      d.className = "delta neutral";
+      d.textContent = direct && direct.median >= 0 ? `Normal route: ${direct.median} ms` : "";
+    }
+  } else if (measuring || !s.checked) {
+    $("ping").innerHTML = '<span class="skeleton" aria-label="Measuring"></span>';
+    $("quality").hidden = true;
+    $("via").textContent = "Measuring every route…";
+    $("delta").textContent = "";
+  } else {
+    $("ping").textContent = "Offline";
+    $("quality").hidden = true;
+    $("via").textContent = "No route can reach the server right now. lagroute keeps retrying.";
+    $("delta").textContent = "";
+  }
+
+  // pinned route failing
+  const banner = $("banner");
+  if (s.pinned && active && active.median < 0 && s.checked) {
+    banner.hidden = false;
+    $("bannerText").textContent = `The route you picked (${s.pinned}) isn't working right now.`;
+  } else banner.hidden = true;
+
+  // game status
+  const g = $("game");
+  if (s.games && s.games.length) {
+    const game = s.games[0];
+    g.className = "game on";
+    g.textContent = `● In a game for ${duration(game.since)} via ${game.route === "direct" ? "your normal route" : game.route}` +
+      (s.games.length > 1 ? ` (+${s.games.length - 1} more)` : "");
+  } else {
+    g.className = "game";
+    g.textContent = "Not in a game yet";
+  }
+
+  renderRoutes(s);
+  renderChart();
+  renderTable(s.history);
+
+  $("recheck").disabled = s.checking;
+  const next = s.recheck && s.checked ? Math.max(0, Math.round((s.checked + s.recheck * 1000 - Date.now()) / 1000)) : null;
+  $("meta").textContent = s.checking ? "Checking…" :
+    s.checked ? `Checked ${ago(s.checked)}` + (next !== null ? ` · next in ${next}s` : "") : "";
+  $("footer").textContent = `Relay list: ${s.source} · Quit lagroute from its tray icon.`;
+}
+
+function renderRoutes(s) {
+  if (pending) return;
+  const fs = $("routes");
+  const focused = document.activeElement && document.activeElement.name === "route" ? document.activeElement.value : null;
+  fs.querySelectorAll("label").forEach(l => l.remove());
+  const max = Math.max(1, ...s.routes.map(r => r.median));
+  const best = s.routes.filter(r => r.median >= 0).sort((a, b) => a.median - b.median)[0];
+
+  const add = (value, name, sub, ms, extra) => {
+    const l = document.createElement("label"); l.className = "opt";
+    const i = document.createElement("input"); i.type = "radio"; i.name = "route"; i.value = value;
+    i.checked = (s.pinned || "") === value;
+    i.onchange = () => pin(value);
+    const txt = document.createElement("div");
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = name;
+    const sb = document.createElement("div"); sb.className = "sub"; sb.append(sub);
+    if (extra) sb.append(extra);
+    txt.append(nm, sb);
+    const bar = document.createElement("div");
+    const msEl = document.createElement("div"); msEl.className = "ms";
+    if (ms === undefined) { msEl.className = "ms na"; msEl.textContent = ""; }
+    else if (ms >= 0) {
+      bar.className = "bar"; const f = document.createElement("span"); f.style.width = Math.max(4, ms / max * 100) + "%"; bar.append(f);
+      msEl.textContent = ms + " ms";
+    } else { msEl.className = "ms na"; msEl.textContent = s.checked ? "—" : "…"; }
+    l.append(i, txt, bar, msEl);
+    fs.append(l);
+    if (focused === value) i.focus();
+  };
+
+  const autoSub = active => active ? `Now: ${active.kind === "direct" ? "normal route" : active.name}` : "Picks the fastest route";
+  const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "Recommended";
+  add("", "Automatic", s.pinned ? "Picks the fastest route" : autoSub(s.routes.find(r => r.active)), undefined, tag);
+
+  for (const r of s.routes) {
+    const sub = document.createElement("span"); sub.textContent = KIND[r.kind] || r.kind;
+    const frag = document.createDocumentFragment();
+    frag.append(sub);
+    if (r.median < 0 && r.n > 0) { const f = document.createElement("span"); f.className = "fail"; f.textContent = "· Not reachable"; frag.append(f); }
+    else if (best && r === best && s.routes.length > 1) { const f = document.createElement("span"); f.textContent = "· Fastest"; frag.append(f); }
+    if (r.active) { const f = document.createElement("span"); f.textContent = "· In use"; frag.append(f); }
+    add(r.name, r.kind === "direct" ? "Normal route" : r.name, frag, r.median);
+  }
+}
+
+// ---- chart: two series, one axis, crosshair + tooltip ----
+function renderChart() {
+  const svg = $("svg"), h = state ? state.history : [];
+  const pts = h.filter(p => p.used >= 0 || p.direct >= 0);
+  $("empty").hidden = pts.length >= 2;
+  svg.replaceChildren();
+  if (pts.length < 2) { $("tip").hidden = true; return; }
+
+  const W = svg.clientWidth, H = svg.clientHeight, L = 40, R = 12, T = 10, B = 24;
+  const vals = h.flatMap(p => [p.used, p.direct]).filter(v => v >= 0);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const step = niceStep((hi - lo) || 20);
+  lo = Math.max(0, Math.floor(lo / step) * step - step);
+  hi = Math.ceil(hi / step) * step + step;
+  const x = i => L + (h.length === 1 ? 0 : i / (h.length - 1)) * (W - L - R);
+  const y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+
+  for (let v = lo; v <= hi + 0.001; v += step) {
+    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--line)", "stroke-width": 1 });
+    const t = el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--ink-3)" });
+    t.textContent = Math.round(v);
+  }
+  [[0, "start"], [h.length - 1, "end"]].forEach(([i, a]) => {
+    const t = el("text", { x: x(i), y: H - 6, "text-anchor": a, "font-size": 11, fill: "var(--ink-3)" });
+    t.textContent = i === h.length - 1 ? "now" : clock(h[i].t);
+  });
+
+  const path = key => {
+    let d = "", pen = false;
+    h.forEach((p, i) => { if (p[key] < 0) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(p[key]).toFixed(1); pen = true; });
+    return d;
+  };
+  el("path", { d: path("direct"), fill: "none", stroke: "var(--series-direct)", "stroke-width": 2, "stroke-dasharray": "5 4", "stroke-linejoin": "round", "stroke-linecap": "round" });
+  el("path", { d: path("used"), fill: "none", stroke: "var(--series-used)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+
+  // hover layer
+  if (hoverIdx !== null && hoverIdx < h.length) {
+    const p = h[hoverIdx], cx = x(hoverIdx);
+    el("line", { x1: cx, x2: cx, y1: T, y2: H - B, stroke: "var(--axis)", "stroke-width": 1 });
+    [["direct", "var(--series-direct)"], ["used", "var(--series-used)"]].forEach(([k, c]) => {
+      if (p[k] >= 0) el("circle", { cx, cy: y(p[k]), r: 4.5, fill: c, stroke: "var(--surface)", "stroke-width": 2 });
+    });
+    const tip = $("tip"); tip.hidden = false; tip.replaceChildren();
+    const t = document.createElement("div"); t.className = "t"; t.textContent = clock(p.t) + (p.route ? " · " + (p.route === "direct" ? "normal route" : p.route) : ""); tip.append(t);
+    [["used", "", "Route in use"], ["direct", "direct", "Normal route"]].forEach(([k, cls, label]) => {
+      const r = document.createElement("div"); r.className = "r";
+      const i = document.createElement("i"); if (cls) i.className = cls;
+      const b = document.createElement("b"); b.textContent = p[k] >= 0 ? p[k] + " ms" : "—";
+      const s = document.createElement("span"); s.textContent = label;
+      r.append(i, b, s); tip.append(r);
+    });
+    const top = Math.min(...[p.used, p.direct].filter(v => v >= 0).map(y));
+    tip.style.left = Math.min(Math.max(cx, 80), W - 80) + "px";
+    tip.style.top = (top - 10) + "px";
+  } else $("tip").hidden = true;
+
+  geom = { L, R, W, n: h.length };
+}
+// Hit target is the whole chart (handlers live on the svg, which is never
+// replaced), snapping to the nearest check.
+let geom = null;
+$("svg").addEventListener("pointermove", e => {
+  if (!geom || geom.n < 2) return;
+  const r = $("svg").getBoundingClientRect();
+  const i = Math.round(((e.clientX - r.left) - geom.L) / (geom.W - geom.L - geom.R) * (geom.n - 1));
+  const ni = Math.min(geom.n - 1, Math.max(0, i));
+  if (ni !== hoverIdx) { hoverIdx = ni; renderChart(); }
+});
+$("svg").addEventListener("pointerleave", () => { hoverIdx = null; renderChart(); });
+function niceStep(range) {
+  const raw = range / 3, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  return [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw) || 10 * mag;
+}
+$("svg").addEventListener("keydown", e => {
+  const n = state ? state.history.length : 0;
+  if (!n) return;
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    hoverIdx = hoverIdx === null ? n - 1 : Math.min(n - 1, Math.max(0, hoverIdx + (e.key === "ArrowRight" ? 1 : -1)));
+    renderChart();
+  } else if (e.key === "Escape") { hoverIdx = null; renderChart(); }
+});
+$("svg").addEventListener("blur", () => { hoverIdx = null; renderChart(); });
+new ResizeObserver(() => renderChart()).observe($("chart"));
+
+function renderTable(h) {
+  const body = $("histTable"); body.replaceChildren();
+  for (const p of [...h].reverse().slice(0, 30)) {
+    const tr = body.insertRow();
+    [clock(p.t), p.used >= 0 ? p.used + " ms" + (p.route && p.route !== "direct" ? " (" + p.route + ")" : "") : "—", p.direct >= 0 ? p.direct + " ms" : "—"]
+      .forEach(v => tr.insertCell().textContent = v);
+  }
+}
+
+async function refresh() {
+  try { render(await (await fetch("/api/status")).json()); }
+  catch {
+    $("liveDot").className = "dot off"; $("liveText").textContent = "Stopped";
+    $("ping").textContent = "Stopped"; $("quality").hidden = true;
+    $("via").textContent = "lagroute isn't running. Start it again to play through it.";
+    $("delta").textContent = "";
+  }
+}
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>

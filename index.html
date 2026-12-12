@@ -218,8 +218,8 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
   </div>
   <div class="meta rv">
     <div><span class="label">Role</span><b>Software developer</b></div>
-    <div><span class="label">Built</span><b>4 apps</b></div>
-    <div><span class="label">Languages</span><b>Python · JavaScript</b></div>
+    <div><span class="label">Built</span><b>5 apps</b></div>
+    <div><span class="label">Languages</span><b>Python · JavaScript · Go</b></div>
     <div><span class="label">Currently</span><b>Student</b></div>
   </div>
 </header>
@@ -245,8 +245,11 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
     <div class="sg">
       <span class="label">What's next</span>
       <p class="lead">I'm working on more apps.</p>
-      <p>They'll show up here when they're ready.</p>
-      <span class="soon">Coming soon</span>
+      <p>In progress right now:</p>
+      <ul class="prod">
+        <li><img src="assets/lagroute-logo.svg" alt=""><div><b>lagroute</b><span>Finds the fastest route to a Minecraft server and plays through it, like a DIY ExitLag. Windows app. <a href="#lagroute" style="color:var(--text);text-decoration:underline;text-underline-offset:3px">Try the demo</a></span></div></li>
+      </ul>
+      <span class="soon">More coming soon</span>
     </div>
   </div>
 </div></section>
@@ -308,6 +311,20 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <div class="tags"><span>JavaScript</span><span>Node.js</span><span>AI vision</span><span>Web push</span><span>PWA</span><span>Payments</span></div>
     </div>
   </article>
+
+  <article class="proj rv" id="lagroute" style="scroll-margin-top:80px">
+    <div class="media"><div class="demo blue"><div class="dm-top"><span class="lab">Live demo</span><span class="dm-idea" style="color:var(--dim)">Simulated pings · try picking a route</span></div><iframe src="lagroute/demo.html" title="lagroute control page demo with simulated pings" loading="lazy" style="display:block;width:100%;height:620px;border:0;background:#0b0b0b"></iframe></div></div>
+    <div>
+      <span class="num">05 · In progress</span>
+      <h3><img src="assets/lagroute-logo.svg" alt="">lagroute</h3>
+      <p><b>Lower ping by sending your game down a faster route.</b> A Windows app, like a do-it-yourself ExitLag, for Minecraft players on Minemen Club Asia. It measures every route to the server with real Minecraft pings, plays through the fastest one, and checks again every minute.</p>
+      <p>It can also send every packet over several relay servers at once and keep whichever copy arrives first (multipath), so one bad route doesn't cause lag spikes. It sits in the tray, with a control page showing live ping, a ping chart and every route.</p>
+      <p>I built it in <b>Go</b> with an AI coding assistant: a relay server, a client that speaks enough of the Minecraft protocol to measure and forward connections, and the control page. Next: putting the first public relay servers online.</p>
+      <div class="facts"><div><span>Game</span><b>Minecraft Java</b></div><div><span>Routes</span><b>Direct, relays, multipath</b></div><div><span>Runs in</span><b>Windows tray</b></div></div>
+      <div class="tags"><span>Go</span><span>TCP networking</span><span>Minecraft protocol</span><span>Multipath</span><span>System tray</span></div>
+      <div class="links-row"><a class="pill solid" href="https://github.com/ohkelper/lagroute/releases/latest" target="_blank" rel="noopener">Download ↗</a><a class="pill" href="https://github.com/ohkelper/lagroute" target="_blank" rel="noopener">Source code ↗</a><a class="pill" href="lagroute/demo.html" target="_blank" rel="noopener">Full-screen demo ↗</a></div>
+    </div>
+  </article>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -338,7 +355,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
     <div class="skill"><span class="i">(05)</span><h4>Brand &amp; interface</h4><p>Logos, websites and app interfaces with their own identity: paper cut-outs for one, toy blocks for the other.</p></div>
     <div class="skill"><span class="i">(06)</span><h4>Quality assurance</h4><p>Beta tester at CM Client from 2022 to 2025: finding bugs in pre-release builds and reporting them clearly. I test my own releases the same way, as a stranger would.</p></div>
   </div>
-  <div class="tools rv"><span class="label">Built with</span><span>Python</span><span>JavaScript</span><span>Whisper</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
+  <div class="tools rv"><span class="label">Built with</span><span>Python</span><span>JavaScript</span><span>Go</span><span>Whisper</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
 </div></section>
 
 <section id="about"><div class="wrap about">
@@ -348,7 +365,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
     <p>TopMark Studios is the name I publish my projects under. I started it to see if one sentence could become a finished video. It can, and that became FlatReels and BlockReels.</p>
     <p><b>I write Python and JavaScript.</b> Reelwright is built in Python, and I built significant parts of the FlatReels and BlockReels engines myself in JavaScript: the animation, the scene logic and the checks that keep every frame clean. I also work with an AI coding assistant to move faster; I decide what gets made, set the quality bar, and test every version.</p>
     <p>Next, I want real people using these tools, and to keep making them better.</p>
-    <div class="studio"><img src="assets/mark.svg" alt=""><div><b>TopMark Studios</b><div class="label" style="letter-spacing:.08em;text-transform:none;margin-top:2px">Reelwright · FlatReels · BlockReels · Ascend by TopMark</div></div></div>
+    <div class="studio"><img src="assets/mark.svg" alt=""><div><b>TopMark Studios</b><div class="label" style="letter-spacing:.08em;text-transform:none;margin-top:2px">Reelwright · FlatReels · BlockReels · Ascend by TopMark · lagroute</div></div></div>
   </div>
 </div></section>
 

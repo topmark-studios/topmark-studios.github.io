@@ -133,7 +133,7 @@
   ] };
 
   const DEMOS = { flat, block, reel };
-  for (const el of document.querySelectorAll('.demo')) {
+  for (const el of document.querySelectorAll('.demo[data-demo]')) {
     const D = DEMOS[el.dataset.demo]; const stage = el.querySelector('.dm-stage'), desc = el.querySelector('.dm-desc'), rail = el.querySelector('.dm-steps'), typed = el.querySelector('.typed');
     el.querySelector('.lab').textContent = D.label || 'Idea'; rail.innerHTML = D.steps.map((s, i) => `<button data-i="${i}"><span>0${i + 1}</span>${s.t}<i></i></button>`).join('');
     let cur = -1, timer = null, started = false;
