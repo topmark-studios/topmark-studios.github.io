@@ -65,7 +65,7 @@
     const bar = document.createElement("div");
     bar.setAttribute("role", "note");
     bar.style.cssText = "position:sticky;top:0;z-index:10;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 14px;font:600 13px system-ui,'Segoe UI',sans-serif;background:#257de0;color:#fff";
-    bar.innerHTML = '<span>Interactive demo · all pings are simulated</span><a href="https://github.com/ohkelper/lagroute/releases/latest" target="_blank" rel="noopener" style="color:#fff">Get the real app ↗</a>';
+    bar.innerHTML = '<span>Interactive demo · all pings are simulated · app coming soon</span>';
     document.body.prepend(bar);
   });
 })();
