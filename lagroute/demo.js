@@ -1,8 +1,12 @@
 // Demo mode for lagroute's real control page. On the portfolio nothing is
-// running locally, so this replaces fetch() with a simulated lagroute in its
-// game-capture mode: pick a game, turn it on, and watch two relays and the
-// normal route get measured every 10 seconds. Every number here is simulated.
+// running locally, so this replaces fetch() with a simulated lagroute, in
+// either of its two modes (switch in the ribbon, ?mode=minecraft):
+//  - other games: pick a game, turn it on, routes get measured;
+//  - Minecraft: add "localhost" in Minecraft, with multipath as a route.
+// Two relays and the normal route are re-measured every 10 seconds. Every
+// number here is simulated.
 (() => {
+  const MC = new URLSearchParams(location.search).get("mode") === "minecraft";
   const PROFILES = [
     { id: "valve", name: "Valve", games: "Counter-Strike 2, Dota 2, Deadlock" },
     { id: "blizzard", name: "Blizzard", games: "Overwatch 2, World of Warcraft, Diablo IV, Hearthstone" },
@@ -13,12 +17,14 @@
     valve: { direct: 118, "sg-relay-1": 96, "sg-relay-2": 104 },
     blizzard: { direct: 142, "sg-relay-1": 128, "sg-relay-2": 121 },
     roblox: { direct: 165, "sg-relay-1": 149, "sg-relay-2": 157 },
+    minecraft: { direct: 112, "sg-relay-1": 97, "sg-relay-2": 104, "sg-relay-1+sg-relay-2": 95 },
   };
   const ROUTES = [
     { name: "direct", kind: "direct", spike: 0.18 },
     { name: "sg-relay-1", kind: "relay", spike: 0.06 },
     { name: "sg-relay-2", kind: "relay", spike: 0.08 },
   ];
+  if (MC) ROUTES.push({ name: "sg-relay-1+sg-relay-2", kind: "multipath", spike: 0.02 }); // multipath is Minecraft-only in the app
   const RECHECK = 10; // seconds; the real app checks every minute
   let game = "", active = false, problem = "", pinned = "", checking = false, checked = 0;
   let results = [], current = null, history = [], since = null;
@@ -52,11 +58,15 @@
     setTimeout(() => { checked = Date.now(); measure(checked); checking = false; }, 1500);
   };
   setInterval(() => active && check(), RECHECK * 1000);
+  if (MC) startGame("minecraft");
 
   const status = () => {
     const prof = PROFILES.find(p => p.id === game);
+    const view = MC
+      ? { server: "as.minemen.club:25565", address: "localhost", mode: "minecraft" }
+      : { server: prof ? prof.name : "No game picked", address: "", mode: "capture", game, profiles: PROFILES };
     return {
-      server: prof ? prof.name : "No game picked", address: "", mode: "capture", game, profiles: PROFILES,
+      ...view,
       problem, source: "demo (simulated)", active, using: current ? current.name : "", checking,
       checked: game ? checked : 0, recheck: RECHECK, pinned,
       routes: results.length
@@ -79,7 +89,7 @@
       if (on) check();
       return json(null, 204);
     }
-    if (path.endsWith("/api/game")) {
+    if (path.endsWith("/api/game") && !MC) {
       const id = body(opts).game || "";
       if (id && !BASES[id]) return json({ error: "unknown game" }, 400);
       pinned = ""; problem = "";
@@ -102,8 +112,10 @@
   addEventListener("DOMContentLoaded", () => {
     const bar = document.createElement("div");
     bar.setAttribute("role", "note");
-    bar.style.cssText = "position:sticky;top:0;z-index:10;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 14px;font:600 13px system-ui,'Segoe UI',sans-serif;background:#257de0;color:#fff";
-    bar.innerHTML = '<span>Interactive demo · all pings are simulated · app coming soon</span>';
+    bar.style.cssText = "position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 14px;font:600 13px system-ui,'Segoe UI',sans-serif;background:#257de0;color:#fff";
+    const btn = (label, mc) => `<a href="?${mc ? "mode=minecraft" : ""}" aria-current="${MC === mc}" style="color:#fff;padding:2px 10px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.6);${MC === mc ? "background:#fff;color:#257de0" : ""}">${label}</a>`;
+    bar.innerHTML = '<span>Interactive demo · all pings are simulated · app coming soon</span>' +
+      `<span role="group" aria-label="Demo view" style="display:inline-flex;gap:6px">${btn("Other games", false)}${btn("Minecraft", true)}</span>`;
     document.body.prepend(bar);
   });
 })();
