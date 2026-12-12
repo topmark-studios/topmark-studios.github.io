@@ -1,23 +1,32 @@
 // Demo mode for lagroute's real control page. On the portfolio nothing is
-// running locally, so this replaces fetch() with a simulated lagroute: three
-// relays plus the normal route, pings that wobble, a check every 10 seconds,
-// route picking, the on/off button, and a game that starts once it's on. Every number here is simulated.
+// running locally, so this replaces fetch() with a simulated lagroute in its
+// game-capture mode: pick a game, turn it on, and watch two relays and the
+// normal route get measured every 10 seconds. Every number here is simulated.
 (() => {
+  const PROFILES = [
+    { id: "valve", name: "Valve", games: "Counter-Strike 2, Dota 2, Deadlock" },
+    { id: "blizzard", name: "Blizzard", games: "Overwatch 2, World of Warcraft, Diablo IV, Hearthstone" },
+    { id: "roblox", name: "Roblox", games: "Roblox" },
+  ];
+  // Simulated typical ping per route for each game.
+  const BASES = {
+    valve: { direct: 118, "sg-relay-1": 96, "sg-relay-2": 104 },
+    blizzard: { direct: 142, "sg-relay-1": 128, "sg-relay-2": 121 },
+    roblox: { direct: 165, "sg-relay-1": 149, "sg-relay-2": 157 },
+  };
   const ROUTES = [
-    { name: "direct", kind: "direct", base: 112, spike: 0.18 },
-    { name: "sg-relay-1", kind: "relay", base: 97, spike: 0.06 },
-    { name: "sg-relay-2", kind: "relay", base: 104, spike: 0.08 },
-    { name: "sg-relay-1+sg-relay-2", kind: "multipath", base: 95, spike: 0.02 },
+    { name: "direct", kind: "direct", spike: 0.18 },
+    { name: "sg-relay-1", kind: "relay", spike: 0.06 },
+    { name: "sg-relay-2", kind: "relay", spike: 0.08 },
   ];
   const RECHECK = 10; // seconds; the real app checks every minute
-  const now = Date.now();
-  let active = false, pinned = "", checking = false, checked = now - 3000, results = [], current = null, history = [];
-  const game = { route: "sg-relay-1+sg-relay-2", since: new Date(now - 7 * 60000).toISOString() };
+  let game = "", active = false, problem = "", pinned = "", checking = false, checked = 0;
+  let results = [], current = null, history = [], since = null;
 
   const sample = r => {
     const jitter = (Math.random() - 0.5) * 10;
     const spike = Math.random() < r.spike ? 30 + Math.random() * 50 : 0;
-    return Math.round(r.base + jitter + spike);
+    return Math.round(BASES[game][r.name] + jitter + spike);
   };
   const measure = t => {
     results = ROUTES.map(r => ({ r, ms: sample(r) })).sort((a, b) => a.ms - b.ms);
@@ -28,38 +37,62 @@
     history.push({ t, used: used.ms, direct: direct.ms, route: current.name });
     if (history.length > 60) history.shift();
   };
-  for (let i = 40; i > 0; i--) measure(now - i * 60000); // a bit of history so the chart isn't empty
-  measure(checked);
+  // Picking a game: start its chart with some past checks so it isn't empty.
+  const startGame = id => {
+    game = id; results = []; current = null; history = [];
+    if (!id) return;
+    const now = Date.now();
+    for (let i = 30; i > 0; i--) measure(now - i * 60000);
+    checked = now; measure(now);
+  };
 
   const check = () => {
-    if (checking) return;
+    if (checking || !game) return;
     checking = true;
     setTimeout(() => { checked = Date.now(); measure(checked); checking = false; }, 1500);
   };
   setInterval(() => active && check(), RECHECK * 1000);
 
-  const status = () => ({
-    server: "as.minemen.club:25565", address: "localhost", source: "demo (simulated)",
-    active, using: current.name, checking, checked, recheck: RECHECK, pinned,
-    routes: results.map(({ r, ms }) => ({ name: r.name, kind: r.kind, median: ms, best: ms - 3, ok: 5, n: 5, active: r === current })),
-    history, games: active ? [game] : [],
-  });
+  const status = () => {
+    const prof = PROFILES.find(p => p.id === game);
+    return {
+      server: prof ? prof.name : "No game picked", address: "", mode: "capture", game, profiles: PROFILES,
+      problem, source: "demo (simulated)", active, using: current ? current.name : "", checking,
+      checked: game ? checked : 0, recheck: RECHECK, pinned,
+      routes: results.length
+        ? results.map(({ r, ms }) => ({ name: r.name, kind: r.kind, median: ms, best: ms - 3, ok: 5, n: 5, active: r === current }))
+        : ROUTES.map(r => ({ name: r.name, kind: r.kind, median: -1, best: -1, ok: 0, n: 0, active: false })),
+      history, games: active && since ? [{ route: current.name, since }] : [],
+    };
+  };
 
   const json = (body, code = 200) => new Response(body === null ? null : JSON.stringify(body), { status: code, headers: { "Content-Type": "application/json" } });
+  const body = opts => JSON.parse(opts.body || "{}");
   window.fetch = async (url, opts = {}) => {
     const path = String(url);
     if (path.endsWith("/api/status")) return json(status());
     if (path.endsWith("/api/active")) {
-      active = !!JSON.parse(opts.body || "{}").active;
-      if (active) { game.since = new Date().toISOString(); check(); }
+      const on = !!body(opts).active;
+      if (on && !game) { problem = "pick your game first"; active = false; return json(null, 204); }
+      active = on; problem = "";
+      since = on ? new Date().toISOString() : null;
+      if (on) check();
+      return json(null, 204);
+    }
+    if (path.endsWith("/api/game")) {
+      const id = body(opts).game || "";
+      if (id && !BASES[id]) return json({ error: "unknown game" }, 400);
+      pinned = ""; problem = "";
+      startGame(id);
+      if (active) { since = id ? new Date().toISOString() : null; if (!id) active = false; }
       return json(null, 204);
     }
     if (path.endsWith("/api/recheck")) { check(); return json(null, 202); }
     if (path.endsWith("/api/route")) {
-      const name = JSON.parse(opts.body || "{}").route || "";
+      const name = body(opts).route || "";
       if (name && !ROUTES.some(r => r.name === name)) return json({ error: "unknown route" }, 400);
       pinned = name;
-      current = name ? ROUTES.find(r => r.name === name) : results[0].r;
+      if (results.length) current = name ? ROUTES.find(r => r.name === name) : results[0].r;
       return json(null, 204);
     }
     return json({ error: "not found" }, 404);

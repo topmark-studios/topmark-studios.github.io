@@ -99,6 +99,9 @@
   .step-title { font-weight: 600; }
   .step-sub { color: var(--ink-2); font-size: 13px; }
   .address { display: flex; gap: 8px; margin-top: 6px; }
+  .gamepick { margin-top: 6px; width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+              background: var(--surface-2, var(--surface)); color: var(--ink); font: inherit; font-size: 14px; }
+  .gamepick-sub { color: var(--ink-3); font-size: 12px; margin-top: 4px; }
   .address code { flex: 1; font: 600 18px/1 ui-monospace, Consolas, monospace; padding: 10px 12px; border-radius: 8px;
                   background: var(--sunken); border: 1px solid var(--ring); user-select: all; }
   .btn { border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer; background: var(--accent); color: #fff; }
@@ -200,7 +203,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
           <span>Turn on lagroute<small>Finds the fastest route and sends your game through it</small></span>
         </button>
-        <p class="off-note">lagroute is off. Your game won't connect through localhost until you turn it on.</p>
+        <p class="off-note" id="offNote">lagroute is off. Your game won't connect through localhost until you turn it on.</p>
       </div>
       <div id="onState">
         <div class="pingrow" aria-live="polite">
@@ -223,8 +226,13 @@
         </li>
         <li><span class="num">2</span>
           <div>
-            <div class="step-title">Add this server in Minecraft</div>
-            <div class="address"><code id="address">localhost</code><button class="btn" id="copy">Copy</button></div>
+            <div class="step-title" id="addTitle">Add this server in Minecraft</div>
+            <div class="address" id="addressRow"><code id="address">localhost</code><button class="btn" id="copy">Copy</button></div>
+            <div id="gameRow" hidden>
+              <label for="gamePick" class="sr-only">Game</label>
+              <select class="gamepick" id="gamePick"></select>
+              <div class="gamepick-sub" id="gameSub"></div>
+            </div>
           </div>
         </li>
         <li><span class="num">3</span>
@@ -359,7 +367,33 @@ async function pin(route) {
 
 function render(s) {
   state = s;
-  $("server").textContent = "Minemen AS · " + s.server.replace(/:25565$/, "");
+  const mc = !s.mode || s.mode === "minecraft";
+  $("server").textContent = mc && /minemen/.test(s.server) ? "Minemen AS · " + s.server.replace(/:25565$/, "") : s.server;
+  const cap = s.mode === "capture";
+  $("addTitle").textContent = mc ? "Add this server in Minecraft" : cap ? "Start your game normally" : "Connect your game to this address";
+  $("addressRow").hidden = cap;
+  $("gameRow").hidden = !cap;
+  if (cap) {
+    $("addTitle").textContent = "Pick your game, then start it normally";
+    const sel = $("gamePick");
+    if (!sel.options.length) {
+      sel.innerHTML = '<option value="">Choose a game…</option>' +
+        s.profiles.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+      sel.onchange = async () => {
+        sel.disabled = true;
+        await fetch("/api/game", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ game: sel.value }) }).catch(() => {});
+        sel.disabled = false;
+        refresh();
+      };
+    }
+    if (document.activeElement !== sel) sel.value = s.game || "";
+    const prof = s.profiles.find(p => p.id === s.game);
+    $("gameSub").textContent = prof ? prof.games : "lagroute sends only that game's traffic through faster routes.";
+  }
+  $("offNote").textContent = s.problem ? "Couldn't turn on: " + s.problem
+    : cap ? "lagroute is off. Your game connects normally until you turn it on."
+    : `lagroute is off. Your game won't connect through ${s.address} until you turn it on.`;
+  $("offNote").style.color = s.problem ? "var(--crit)" : "";
   $("address").textContent = s.address;
 
   const active = s.routes.find(r => r.active);
