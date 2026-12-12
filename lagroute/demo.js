@@ -1,7 +1,7 @@
 // Demo mode for lagroute's real control page. On the portfolio nothing is
 // running locally, so this replaces fetch() with a simulated lagroute: three
 // relays plus the normal route, pings that wobble, a check every 10 seconds,
-// route picking, and a game in progress. Every number here is simulated.
+// route picking, the on/off button, and a game that starts once it's on. Every number here is simulated.
 (() => {
   const ROUTES = [
     { name: "direct", kind: "direct", base: 112, spike: 0.18 },
@@ -11,7 +11,7 @@
   ];
   const RECHECK = 10; // seconds; the real app checks every minute
   const now = Date.now();
-  let pinned = "", checking = false, checked = now - 3000, results = [], current = null, history = [];
+  let active = false, pinned = "", checking = false, checked = now - 3000, results = [], current = null, history = [];
   const game = { route: "sg-relay-1+sg-relay-2", since: new Date(now - 7 * 60000).toISOString() };
 
   const sample = r => {
@@ -36,19 +36,24 @@
     checking = true;
     setTimeout(() => { checked = Date.now(); measure(checked); checking = false; }, 1500);
   };
-  setInterval(check, RECHECK * 1000);
+  setInterval(() => active && check(), RECHECK * 1000);
 
   const status = () => ({
     server: "as.minemen.club:25565", address: "localhost", source: "demo (simulated)",
-    using: current.name, checking, checked, recheck: RECHECK, pinned,
+    active, using: current.name, checking, checked, recheck: RECHECK, pinned,
     routes: results.map(({ r, ms }) => ({ name: r.name, kind: r.kind, median: ms, best: ms - 3, ok: 5, n: 5, active: r === current })),
-    history, games: [game],
+    history, games: active ? [game] : [],
   });
 
   const json = (body, code = 200) => new Response(body === null ? null : JSON.stringify(body), { status: code, headers: { "Content-Type": "application/json" } });
   window.fetch = async (url, opts = {}) => {
     const path = String(url);
     if (path.endsWith("/api/status")) return json(status());
+    if (path.endsWith("/api/active")) {
+      active = !!JSON.parse(opts.body || "{}").active;
+      if (active) { game.since = new Date().toISOString(); check(); }
+      return json(null, 204);
+    }
     if (path.endsWith("/api/recheck")) { check(); return json(null, 202); }
     if (path.endsWith("/api/route")) {
       const name = JSON.parse(opts.body || "{}").route || "";

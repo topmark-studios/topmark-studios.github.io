@@ -74,6 +74,23 @@
   @keyframes shimmer { to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 
+  /* power */
+  .hero-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hero-head h2 { margin: 0; }
+  .power-big { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 20px; margin-top: 6px; border-radius: 14px; border: 0;
+               background: var(--accent); color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; text-align: left;
+               box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent); transition: transform .15s, filter .15s; }
+  .power-big:hover { filter: brightness(1.07); transform: translateY(-1px); }
+  .power-big:active { transform: none; }
+  .power-big svg { width: 34px; height: 34px; flex: none; }
+  .power-big small { display: block; font-size: 13px; font-weight: 500; opacity: .85; }
+  .off-note { color: var(--ink-2); font-size: 14px; margin: 12px 0 0; }
+  .power-off { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 6px 12px; }
+  .power-off svg { width: 14px; height: 14px; }
+  .dim { opacity: .55; }
+  .dot.idle { background: var(--ink-3); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-3) 22%, transparent); }
+  .num.done { background: var(--good); color: #fff; }
+
   /* play */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
@@ -174,25 +191,43 @@
 
   <div class="grid">
     <section class="card pad hero" aria-labelledby="h-ping">
-      <h2 id="h-ping">Your ping</h2>
-      <div class="pingrow" aria-live="polite">
-        <span class="ping" id="ping"><span class="skeleton" aria-label="Measuring"></span></span>
-        <span class="badge" id="quality" hidden></span>
+      <div class="hero-head">
+        <h2 id="h-ping">Your ping</h2>
+        <button class="btn ghost power-off" id="powerOff" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Turn off</button>
       </div>
-      <div class="via" id="via">Measuring every route…</div>
-      <div class="delta neutral" id="delta"></div>
+      <div id="offState" hidden>
+        <button class="power-big" id="powerOn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+          <span>Turn on lagroute<small>Finds the fastest route and sends your game through it</small></span>
+        </button>
+        <p class="off-note">lagroute is off. Your game won't connect through localhost until you turn it on.</p>
+      </div>
+      <div id="onState">
+        <div class="pingrow" aria-live="polite">
+          <span class="ping" id="ping"><span class="skeleton" aria-label="Measuring"></span></span>
+          <span class="badge" id="quality" hidden></span>
+        </div>
+        <div class="via" id="via">Measuring every route…</div>
+        <div class="delta neutral" id="delta"></div>
+      </div>
     </section>
 
     <section class="card pad" aria-labelledby="h-play">
       <h2 id="h-play">How to play</h2>
       <ol class="steps">
-        <li><span class="num">1</span>
+        <li><span class="num" id="step1">1</span>
+          <div>
+            <div class="step-title">Turn on lagroute</div>
+            <div class="step-sub" id="step1sub">Press the blue button.</div>
+          </div>
+        </li>
+        <li><span class="num">2</span>
           <div>
             <div class="step-title">Add this server in Minecraft</div>
             <div class="address"><code id="address">localhost</code><button class="btn" id="copy">Copy</button></div>
           </div>
         </li>
-        <li><span class="num">2</span>
+        <li><span class="num">3</span>
           <div>
             <div class="step-title">Join it</div>
             <div class="step-sub">lagroute picks the fastest route for you automatically.</div>
@@ -203,7 +238,7 @@
     </section>
   </div>
 
-  <section class="card pad" aria-labelledby="h-chart" style="margin-bottom:16px">
+  <section class="card pad" id="chartCard" aria-labelledby="h-chart" style="margin-bottom:16px">
     <div class="chart-head">
       <h2 id="h-chart">Ping over time</h2>
       <div class="legend" id="legend">
@@ -222,7 +257,7 @@
     </details>
   </section>
 
-  <section class="card pad" aria-labelledby="h-routes">
+  <section class="card pad" id="routesCard" aria-labelledby="h-routes">
     <div class="routes-head">
       <h2 id="h-routes">Routes</h2>
       <span class="meta" id="meta"></span>
@@ -285,7 +320,7 @@ function ago(ms) {
 }
 function duration(since) {
   const m = Math.floor((Date.now() - new Date(since)) / 60000);
-  return m < 1 ? "just started" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+  return m < 1 ? "under a minute" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
 }
 const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
@@ -300,6 +335,14 @@ $("recheck").onclick = async () => {
   setTimeout(refresh, 300);
 };
 $("bannerAction").onclick = () => pin("");
+async function setActive(on) {
+  $("powerOn").disabled = $("powerOff").disabled = true;
+  await fetch("/api/active", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ active: on }) }).catch(() => {});
+  $("powerOn").disabled = $("powerOff").disabled = false;
+  refresh();
+}
+$("powerOn").onclick = () => setActive(true);
+$("powerOff").onclick = () => setActive(false);
 
 async function pin(route) {
   pending = true;
@@ -323,9 +366,18 @@ function render(s) {
   const direct = s.routes.find(r => r.kind === "direct");
   const measuring = s.checking && !s.checked;
 
+  $("offState").hidden = s.active;
+  $("onState").hidden = !s.active;
+  $("powerOff").hidden = !s.active;
+  $("step1").className = s.active ? "num done" : "num";
+  $("step1").textContent = s.active ? "✓" : "1";
+  $("step1sub").textContent = s.active ? "It's on. You can turn it off any time." : "Press the blue button.";
+  document.querySelectorAll("#routesCard, #chartCard").forEach(c => c.classList.toggle("dim", !s.active));
+
   // live indicator
   const dot = $("liveDot");
-  if (measuring) { dot.className = "dot wait"; $("liveText").textContent = "Measuring"; }
+  if (!s.active) { dot.className = "dot idle"; $("liveText").textContent = "Off"; }
+  else if (measuring) { dot.className = "dot wait"; $("liveText").textContent = "Measuring"; }
   else if (active && active.median >= 0) { dot.className = "dot"; $("liveText").textContent = "Running"; }
   else { dot.className = "dot off"; $("liveText").textContent = "No route"; }
 
@@ -381,16 +433,16 @@ function render(s) {
       (s.games.length > 1 ? ` (+${s.games.length - 1} more)` : "");
   } else {
     g.className = "game";
-    g.textContent = "Not in a game yet";
+    g.textContent = s.active ? "Not in a game yet" : "Not in a game";
   }
 
   renderRoutes(s);
   renderChart();
   renderTable(s.history);
 
-  $("recheck").disabled = s.checking;
   const next = s.recheck && s.checked ? Math.max(0, Math.round((s.checked + s.recheck * 1000 - Date.now()) / 1000)) : null;
-  $("meta").textContent = s.checking ? "Checking…" :
+  $("recheck").disabled = s.checking || !s.active;
+  $("meta").textContent = !s.active ? "Off: not measuring" : s.checking ? "Checking…" :
     s.checked ? `Checked ${ago(s.checked)}` + (next !== null ? ` · next in ${next}s` : "") : "";
   $("footer").textContent = `Relay list: ${s.source} · Quit lagroute from its tray icon.`;
 }
