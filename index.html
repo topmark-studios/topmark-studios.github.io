@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maaz · Software Developer · TopMark Studios</title>
+<title>Maaz, software developer at TopMark Studios</title>
 <meta name="description" content="Maaz builds tools that turn ideas and streams into finished videos: Reelwright, FlatReels and BlockReels, under TopMark Studios.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,17 +14,12 @@
 * { box-sizing:border-box; margin:0; }
 html { scroll-behavior:smooth; }
 body { background:var(--bg); color:var(--text); font:16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:100; opacity:.05; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 a { color:inherit; text-decoration:none; }
 img { display:block; max-width:100%; }
 .wrap { max-width:1280px; margin:0 auto; padding:0 40px; }
 .serif { font-family:var(--sans); font-weight:700; }
-.label { font:500 12px 'JetBrains Mono', Consolas, monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
-/* ponytail.dev-style touches: glyph background, ASCII name, decoding headings */
-#glyphs { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.045; }
-.ascii-h1 { position:relative; } .ascii-h1 canvas { display:block; width:100%; height:auto; }
+.label { font-size:14px; color:var(--dim); }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.head .label b { color:var(--orange); font-weight:600; margin-right:10px; }
 /* nav */
 nav { position:fixed; top:0; left:0; right:0; z-index:50; transition:background .3s, border-color .3s; border-bottom:1px solid transparent; }
 nav.solid { background:rgba(14,13,11,.82); backdrop-filter:blur(14px); border-bottom-color:var(--line); }
@@ -48,7 +43,7 @@ nav .links a:hover { color:var(--text); }
 .hero .meta div { flex:1; min-width:160px; } .hero .meta b { display:block; font-weight:500; margin-top:4px; }
 /* sections */
 section { padding:150px 0 0; }
-.head { display:grid; grid-template-columns:240px 1fr; gap:40px; margin-bottom:70px; }
+.head { margin-bottom:70px; }
 .head h2 { font-family:var(--sans); font-weight:700; font-size:clamp(48px, 6vw, 88px); line-height:.95; letter-spacing:-.02em; }
 .head h2 i { color:var(--dim); }
 /* projects */
@@ -62,7 +57,7 @@ section { padding:150px 0 0; }
 .proj p + p { margin-top:14px; }
 .proj p b { color:var(--text); font-weight:500; }
 .facts { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:28px 0; }
-.facts div { background:var(--bg); padding:16px 18px; } .facts span { display:block; font-size:12px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; } .facts b { font-weight:500; font-size:15px; }
+.facts div { background:var(--bg); padding:16px 18px; } .facts span { display:block; font-size:13px; color:var(--dim); } .facts b { font-weight:500; font-size:15px; }
 .tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; } .tags span { font-size:12.5px; border:1px solid var(--line); border-radius:999px; padding:5px 12px; color:var(--dim); }
 .links-row { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
 .media { position:relative; }
@@ -77,7 +72,7 @@ section { padding:150px 0 0; }
 /* engine demos */
 .demo { background:#141310; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 40px 80px rgba(0,0,0,.45); }
 .dm-top { display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line); font-size:14.5px; }
-.dm-top .lab { color:var(--dim); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+.dm-top .lab { color:var(--dim); font-size:13px; }
 .dm-idea { flex:1; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:8px 16px; min-height:38px; }
 .caret { display:inline-block; width:2px; height:16px; background:var(--orange); vertical-align:-3px; margin-left:2px; animation:blink 1s steps(1) infinite; }
 .demo.blue .caret { background:var(--blue); } .demo.violet .caret { background:#ffd43b; }
@@ -134,7 +129,7 @@ section { padding:150px 0 0; }
 .sg .lead { font-family:var(--sans); font-size:30px; line-height:1.15; color:var(--text); } .sg .lead b { color:var(--orange); font-weight:400; }
 .sg p { color:var(--dim); font-size:15px; }
 .sg-facts { display:flex; gap:28px; margin-top:auto; padding-top:18px; border-top:1px solid var(--line); }
-.sg-facts b { display:block; font-family:var(--sans); font-weight:700; font-size:40px; line-height:1; } .sg-facts span { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+.sg-facts b { display:block; font-family:var(--sans); font-weight:700; font-size:40px; line-height:1; } .sg-facts span { font-size:13px; color:var(--dim); }
 .prod { list-style:none; padding:0; display:flex; flex-direction:column; gap:16px; }
 .prod li { display:flex; gap:14px; align-items:flex-start; } .prod img { width:38px; height:38px; border-radius:9px; flex:none; }
 .prod b { display:block; font-weight:500; } .prod span { color:var(--dim); font-size:14px; line-height:1.45; }
@@ -149,7 +144,7 @@ section { padding:150px 0 0; }
 /* experience */
 .xp { border-top:1px solid var(--line); }
 .xp .row { display:grid; grid-template-columns:140px 1fr 1.2fr; gap:40px; padding:34px 0; border-bottom:1px solid var(--line); align-items:baseline; }
-.xp .when { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--orange); }
+.xp .when { font-size:14px; color:var(--orange); }
 .xp h4 { font-family:var(--sans); font-weight:700; font-size:34px; line-height:1.05; }
 .xp .org { display:block; margin-top:6px; color:var(--dim); font-size:15px; }
 .xp p { color:var(--dim); font-size:15.5px; }
@@ -157,16 +152,14 @@ section { padding:150px 0 0; }
 .steps { display:grid; grid-template-columns:repeat(4, 1fr); border-top:1px solid var(--line); }
 .step { padding:34px 28px 10px 0; border-right:1px solid var(--line); } .step:last-child { border-right:0; }
 .step + .step { padding-left:28px; }
-.step .n { font-family:var(--sans); font-size:64px; line-height:1; color:var(--orange); }
-.step:nth-child(2) .n { color:var(--blue); } .step:nth-child(3) .n { color:#f2b705; } .step:nth-child(4) .n { color:#2fbf71; }
-.step h4 { font-size:19px; font-weight:500; margin:22px 0 10px; } .step p { color:var(--dim); font-size:15px; }
+.step h4 { font-size:19px; font-weight:500; margin:0 0 10px; } .step p { color:var(--dim); font-size:15px; }
 .step q { display:block; margin-top:16px; font-family:var(--sans); font-size:21px; line-height:1.25; quotes:'“' '”'; }
 /* skills */
 .skills { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
 .skill { background:var(--bg); padding:34px 32px 38px; transition:background .3s; }
 .skill:hover { background:var(--bg2); }
 .skill .i { font-family:var(--sans); font-size:15px; color:var(--dim); }
-.skill h4 { font-family:var(--sans); font-weight:700; font-size:34px; line-height:1.05; margin:30px 0 12px; }
+.skill h4 { font-family:var(--sans); font-weight:700; font-size:34px; line-height:1.05; margin:0 0 12px; }
 .skill p { color:var(--dim); font-size:15px; }
 .tools { display:flex; flex-wrap:wrap; gap:10px; margin-top:40px; align-items:center; }
 .tools .label { margin-right:10px; } .tools span:not(.label) { border:1px solid var(--line); border-radius:999px; padding:8px 16px; font-size:14px; }
@@ -186,10 +179,6 @@ section { padding:150px 0 0; }
 .phone-big { display:inline-block; font-family:var(--sans); font-size:clamp(34px, 4vw, 54px); letter-spacing:.01em; margin:-8px 0 30px; border-bottom:1px solid var(--line); padding-bottom:4px; transition:color .2s, border-color .2s; } .phone-big:hover { color:var(--orange); border-color:var(--orange); }
 footer { border-top:1px solid var(--line); }
 footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30px 40px 40px; color:var(--dim); font-size:14px; flex-wrap:wrap; }
-/* reveal */
-.rv { opacity:0; transform:translateY(36px); transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
-.rv.in { opacity:1; transform:none; }
-@media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; } }
 @media (max-width:980px) {
   .wrap { padding:0 22px; } nav .links { display:none; } .mark, nav .pill { white-space:nowrap; } nav .pill { margin-left:auto; padding:8px 14px; font-size:13px; } .hero .meta { gap:18px; } .hero .meta div { min-width:40%; } .hero { padding:120px 22px 10px; } .coffee-sec { padding:0 22px 70px; } .coffee-card .cta { flex-direction:column; } .contact { padding:120px 22px 90px; } .hero .top { flex-direction:column; align-items:flex-start; }
   .head, .proj, .about, .xp .row { grid-template-columns:1fr; gap:30px; } .xp .row { gap:10px; } .proj.flip .media { order:0; } .media .phone { display:none; }
@@ -199,7 +188,6 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </style>
 </head>
 <body>
-<canvas id="glyphs" aria-hidden="true"></canvas>
 
 <nav id="nav"><div class="wrap">
   <a class="mark" href="#top"><img src="assets/mark.svg" alt="">TopMark Studios</a>
@@ -209,24 +197,23 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 
 <header class="hero wrap" id="top">
   <div class="top">
-    <h1 class="rv ascii-h1" style="flex:1;max-width:760px"><span class="sr">Maaz.</span><canvas id="ascii" aria-hidden="true"></canvas></h1>
-    <div class="intro rv">
-      <span class="label">Software Developer · TopMark Studios</span>
-      <p style="margin-top:14px">I make apps that turn ideas and streams into finished videos.</p>
-      <div class="links-row" style="margin-top:22px"><a class="pill solid" href="https://flatreels.topmark-studios.workers.dev" target="_blank" rel="noopener">Try FlatReels online ↗</a><a class="pill" href="#work">See them in action</a></div>
+    <h1 style="flex:1;max-width:760px">Maaz</h1>
+    <div class="intro">
+      <p>I make apps that turn ideas and streams into finished videos.</p>
+      <div class="links-row" style="margin-top:22px"><a class="pill solid" href="https://flatreels.topmark-studios.workers.dev" target="_blank" rel="noopener">Try FlatReels online</a><a class="pill" href="#work">See them in action</a></div>
     </div>
   </div>
-  <div class="meta rv">
+  <div class="meta">
     <div><span class="label">Role</span><b>Software developer</b></div>
     <div><span class="label">Built</span><b>5 apps</b></div>
-    <div><span class="label">Languages</span><b>Python · JavaScript · Go</b></div>
+    <div><span class="label">Languages</span><b>Python, JavaScript and Go</b></div>
     <div><span class="label">Currently</span><b>Student</b></div>
   </div>
 </header>
 
 <section id="studio"><div class="wrap">
-  <div class="head rv"><span class="label"><b>01</b>TopMark Studios</span><h2>A one-person studio.</h2></div>
-  <div class="studio-grid rv">
+  <div class="head"><h2>A one-person studio.</h2></div>
+  <div class="studio-grid">
     <div class="sg big">
       <span class="label">What it is</span>
       <p class="lead">TopMark Studios is my independent software studio. It's one person: <b>me</b>.</p>
@@ -255,12 +242,12 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="head rv"><span class="label"><b>02</b>Selected work</span><h2>Things I've built.</h2></div>
+  <div class="head"><h2>Things I've built.</h2></div>
 
-  <article class="proj rv">
+  <article class="proj">
     <div class="media"><div class="demo violet" data-demo="reel"><div class="dm-top"><span class="lab">Link</span><span class="dm-idea"><span class="typed"></span><i class="caret"></i></span></div><div class="dm-stage"></div><p class="dm-desc"></p><div class="dm-steps"></div></div></div>
     <div>
-      <span class="num">01 · Major project</span>
+      <span class="num">Major project</span>
       <h3><img src="assets/reelwright-logo.png" alt="">Reelwright</h3>
       <p><b>Reelwright turns your streams into short clips and posts them for you.</b> A web app that turns long videos and live streams into short vertical clips for TikTok, YouTube Shorts and Instagram Reels.</p>
       <p>It transcribes the speech, has AI pick and score the best moments (including the moments where live chat reacts the most), cuts them vertical with face tracking and word-by-word captions, then posts them now, on a schedule, or on autopilot.</p>
@@ -269,41 +256,39 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <div class="tags"><span>Python</span><span>FFmpeg</span><span>Whisper</span><span>Gemini API</span><span>OAuth</span><span>Payments</span></div>
     </div>
   </article>
-  <div class="shots rv"><span class="label">Inside Reelwright · the real app</span><div class="shots-grid"><button class="shot" data-src="assets/rw-create.jpg" data-cap="Create: Paste a link or drop a file, choose layout and shape."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-create.jpg" alt="Reelwright Create page" loading="lazy"><span class="cap"><b>Create</b>Paste a link or drop a file, choose layout and shape.</span></button><button class="shot" data-src="assets/rw-schedule.jpg" data-cap="Schedule: Connected accounts, scheduled posts and autopilot."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-schedule.jpg" alt="Reelwright Schedule page" loading="lazy"><span class="cap"><b>Schedule</b>Connected accounts, scheduled posts and autopilot.</span></button><button class="shot" data-src="assets/rw-pricing.jpg" data-cap="Pricing: Free and Pro plans, paid through Gumroad."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-pricing.jpg" alt="Reelwright Pricing page" loading="lazy"><span class="cap"><b>Pricing</b>Free and Pro plans, paid through Gumroad.</span></button></div></div>
+  <div class="shots"><span class="label">Screens from the Reelwright app</span><div class="shots-grid"><button class="shot" data-src="assets/rw-create.jpg" data-cap="Create: Paste a link or drop a file, choose layout and shape."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-create.jpg" alt="Reelwright Create page" loading="lazy"><span class="cap"><b>Create</b>Paste a link or drop a file, choose layout and shape.</span></button><button class="shot" data-src="assets/rw-schedule.jpg" data-cap="Schedule: Connected accounts, scheduled posts and autopilot."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-schedule.jpg" alt="Reelwright Schedule page" loading="lazy"><span class="cap"><b>Schedule</b>Connected accounts, scheduled posts and autopilot.</span></button><button class="shot" data-src="assets/rw-pricing.jpg" data-cap="Pricing: Free and Pro plans, paid through Gumroad."><span class="bar"><i></i><i></i><i></i></span><img src="assets/rw-pricing.jpg" alt="Reelwright Pricing page" loading="lazy"><span class="cap"><b>Pricing</b>Free and Pro plans, paid through Gumroad.</span></button></div></div>
 
-  <article class="proj flip rv">
+  <article class="proj flip">
     <div class="media"><div class="demo " data-demo="flat"><div class="dm-top"><span class="lab">Idea</span><span class="dm-idea"><span class="typed"></span><i class="caret"></i></span></div><div class="dm-stage"></div><p class="dm-desc"></p><div class="dm-steps"></div></div></div>
     <div>
-      <span class="num">02</span>
       <h3><img src="assets/flatreels-logo.png" alt="">FlatReels</h3>
-      <p>A website that makes <b>2D paper-cutout cartoons</b>. Type an idea and it writes the script, records a narrator, animates every scene and saves a video ready to upload. It started as a Windows app; now it runs in the browser, with sign-in and Free and Pro plans.</p>
+      <p>A website that makes <b>2D paper-cutout cartoons</b>. Type an idea and it writes the script, records a narrator, animates every scene in 3D rooms and outdoor places, adds recorded sound effects picked from the script, and saves a video ready to upload. It started as a Windows app; now it runs in the browser, with sign-in and Free and Pro plans.</p>
       <p>I designed the whole pipeline and <b>wrote significant parts of the engine in JavaScript</b>: scene timing, character animation and the frame checks. I used an AI coding assistant to move faster, and tested every version until the videos stopped looking "AI-made".</p>
       <div class="facts"><div><span>Format</span><b>9:16 or 16:9</b></div><div><span>Length</span><b>1–3 minutes</b></div><div><span>Made</span><b>In the browser</b></div></div>
-      <div class="final"><button class="vid" aria-label="Play with sound"><video src="assets/clip-flatreels.mp4" poster="assets/clip-flatreels.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="snd">🔇</span></button><div><span class="label">End product</span><p>8 seconds of a real FlatReels video, exactly as the app made it. Tap it for sound.</p></div></div>
-      <div class="tags"><span>JavaScript</span><span>Canvas 2D</span><span>WebCodecs</span><span>Text-to-speech</span><span>Cloudflare Workers</span></div>
-      <div class="links-row"><a class="pill solid" href="https://flatreels.topmark-studios.workers.dev" target="_blank" rel="noopener">Open FlatReels ↗</a><a class="pill" href="https://flatreels.topmark-studios.workers.dev/pricing" target="_blank" rel="noopener">Plans ↗</a></div>
+      <div class="final"><button class="vid" aria-label="Play with sound"><video src="assets/clip-flatreels.mp4" poster="assets/clip-flatreels.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="snd">🔇</span></button><div><span class="label">End product</span><p>8 seconds of a FlatReels video, exactly as the website made it. Tap it for sound.</p></div></div>
+      <div class="tags"><span>JavaScript</span><span>Canvas 2D</span><span>three.js</span><span>WebCodecs</span><span>Text-to-speech</span><span>Cloudflare Workers</span></div>
+      <div class="links-row"><a class="pill solid" href="https://flatreels.topmark-studios.workers.dev" target="_blank" rel="noopener">Open FlatReels</a><a class="pill" href="https://flatreels.topmark-studios.workers.dev/pricing" target="_blank" rel="noopener">Plans</a></div>
     </div>
   </article>
 
-  <article class="proj rv">
+  <article class="proj">
     <div class="media"><div class="demo blue" data-demo="block"><div class="dm-top"><span class="lab">Idea</span><span class="dm-idea"><span class="typed"></span><i class="caret"></i></span></div><div class="dm-stage"></div><p class="dm-desc"></p><div class="dm-steps"></div></div></div>
     <div>
-      <span class="num">03</span>
       <h3><img src="assets/blockreels-logo.png" alt="">BlockReels</h3>
       <p>The 3D sister app: <b>short comedy and explainer videos</b> starring original blocky characters, with voiced dialogue, lip-sync, walking paths, camera framing and lighting, all generated from one sentence.</p>
       <p>The hard part was making it believable: characters that never clip through furniture, cameras that keep faces on screen, and hands that actually hold things. <b>I worked on the engine code myself in JavaScript with three.js</b>, alongside an AI assistant.</p>
-      <div class="facts"><div><span>Format</span><b>9:16 Shorts</b></div><div><span>Length</span><b>60–80 seconds</b></div><div><span>World</span><b>Real-time 3D</b></div></div>
-      <div class="final"><button class="vid" aria-label="Play with sound"><video src="assets/clip-blockreels.mp4" poster="assets/clip-blockreels.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="snd">🔇</span></button><div><span class="label">End product</span><p>8 seconds of a real BlockReels Short, exactly as the app made it. Tap it for sound.</p></div></div>
+      <div class="facts"><div><span>Format</span><b>9:16 Shorts</b></div><div><span>Length</span><b>60–80 seconds</b></div><div><span>World</span><b>3D, drawn live</b></div></div>
+      <div class="final"><button class="vid" aria-label="Play with sound"><video src="assets/clip-blockreels.mp4" poster="assets/clip-blockreels.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="snd">🔇</span></button><div><span class="label">End product</span><p>8 seconds of a BlockReels Short, exactly as the app made it. Tap it for sound.</p></div></div>
       <div class="tags"><span>JavaScript</span><span>three.js</span><span>Pathfinding</span><span>Collision checks</span></div>
-      <div class="links-row"><a class="pill solid" href="https://github.com/ohkelper/topmark-studios/releases/latest" target="_blank" rel="noopener">Download ↗</a><a class="pill" href="https://github.com/ohkelper/topmark-studios" target="_blank" rel="noopener">Source code ↗</a></div>
+      <div class="links-row"><a class="pill solid" href="https://github.com/ohkelper/topmark-studios/releases/latest" target="_blank" rel="noopener">Download</a><a class="pill" href="https://github.com/ohkelper/topmark-studios" target="_blank" rel="noopener">Source code</a></div>
     </div>
   </article>
 
-  <article class="proj flip rv">
+  <article class="proj flip">
     <div class="media duo"><img src="assets/ascend-review.jpg" alt="Ascend review screen" loading="lazy"><img src="assets/ascend-plan.jpg" alt="Ascend daily plan screen" loading="lazy"></div>
     <div>
-      <span class="num">04 · In development</span>
-      <h3><img src="assets/ascend-logo.svg" alt="">Ascend <i style="color:var(--dim)">by TopMark</i></h3>
+      <span class="num">In development</span>
+      <h3><img src="assets/ascend-logo.svg" alt="">Ascend <span style="color:var(--dim)">by TopMark</span></h3>
       <p><b>Take a selfie, get an honest review, then a plan to actually fix it.</b> A phone app that tells you what's holding your look back, like skin, hair, grooming, posture and sleep, and exactly what to do about it.</p>
       <p>The review is direct but never cruel: no scores, no rankings, and nothing about features you can't change. Photos are never stored. Ascend Pro turns the review into a daily routine with a reminder each morning.</p>
       <p>I built it in <b>JavaScript</b>: a Node.js server with AI vision, subscription checks through Gumroad, and push notifications, plus an installable web app (PWA) with an age gate and privacy built in from day one.</p>
@@ -312,86 +297,83 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
     </div>
   </article>
 
-  <article class="proj rv" id="lagroute" style="scroll-margin-top:80px">
-    <div class="media"><div class="demo blue"><div class="dm-top"><span class="lab">Live demo</span><span class="dm-idea" style="color:var(--dim)">Simulated pings · try Other games and Minecraft</span></div><iframe src="lagroute/demo.html" title="lagroute control page demo with simulated pings" loading="lazy" style="display:block;width:100%;height:620px;border:0;background:#0b0b0b"></iframe></div></div>
+  <article class="proj" id="lagroute" style="scroll-margin-top:80px">
+    <div class="media"><div class="demo blue"><div class="dm-top"><span class="lab">Live demo</span><span class="dm-idea" style="color:var(--dim)">Simulated pings. Try Other games and Minecraft.</span></div><iframe src="lagroute/demo.html" title="lagroute control page demo with simulated pings" loading="lazy" style="display:block;width:100%;height:620px;border:0;background:#0b0b0b"></iframe></div></div>
     <div>
-      <span class="num">05 · In progress</span>
+      <span class="num">In progress</span>
       <h3><img src="assets/lagroute-logo.svg" alt="">lagroute</h3>
       <p><b>Lower ping by sending your game down a faster route.</b> A Windows app that measures every route to the game's servers, plays through the fastest one, and checks again every minute. Started for Minecraft on Minemen Club Asia, it now also works with Valve, Blizzard and Roblox games: pick your game and it does the rest.</p>
       <p>For those games it creates a virtual network adapter and sends only that game's traffic through it, rebuilding each connection in its own network stack so it can travel through a relay server. For Minecraft it can also send every packet over several relays at once and keep whichever copy arrives first (multipath). It sits in the tray, with a control page showing live ping, a ping chart and every route.</p>
       <p>Built in <b>Go</b>: a relay server, a client that speaks enough of the Minecraft protocol to measure and forward connections, game capture through a virtual adapter, and the control page with a one-click on/off button. Next: the first public relay servers.</p>
       <div class="facts"><div><span>Games</span><b>Minecraft, Valve, Blizzard, Roblox</b></div><div><span>Routes</span><b>Direct, relays, multipath</b></div><div><span>Runs in</span><b>Windows tray</b></div></div>
       <div class="tags"><span>Go</span><span>TCP/UDP networking</span><span>Virtual network adapter</span><span>Minecraft protocol</span><span>Multipath</span><span>System tray</span></div>
-      <div class="links-row"><a class="pill solid" href="lagroute/demo.html" target="_blank" rel="noopener">Full-screen demo ↗</a></div>
+      <div class="links-row"><a class="pill solid" href="lagroute/demo.html" target="_blank" rel="noopener">Full-screen demo</a></div>
     </div>
   </article>
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="head rv"><span class="label"><b>03</b>Experience</span><h2>Where I've worked.</h2></div>
-  <div class="xp rv">
+  <div class="head"><h2>Where I've worked.</h2></div>
+  <div class="xp">
     <div class="row"><div class="when">Now</div><div><h4>Founder &amp; Software Developer</h4><span class="org">TopMark Studios</span></div><p>My own label. I design, build and release Reelwright (Python), FlatReels and BlockReels (JavaScript).</p></div>
-    <div class="row"><div class="when">2022 – 2025</div><div><h4>Beta Tester · Quality Assurance</h4><span class="org">CM Client</span></div><p>I tested pre-release builds before they reached players, actively hunting for bugs and reporting them with clear steps so the developers could reproduce and fix them.</p></div>
+    <div class="row"><div class="when">2022 – 2025</div><div><h4>Beta Tester, Quality Assurance</h4><span class="org">CM Client</span></div><p>I tested pre-release builds before they reached players, actively hunting for bugs and reporting them with clear steps so the developers could reproduce and fix them.</p></div>
   </div>
 </div></section>
 
 <section id="process"><div class="wrap">
-  <div class="head rv"><span class="label"><b>04</b>How I work</span><h2>How I make things.</h2></div>
-  <div class="steps rv">
-    <div class="step"><div class="n">1</div><h4>Start from the viewer</h4><p>What would make someone watch to the end? I cut anything slow, even work that took days.</p></div>
-    <div class="step"><div class="n">2</div><h4>Set hard rules</h4><p>Quality is written down: no clipping, original characters only, indoor scenes always have a ceiling.</p></div>
-    <div class="step"><div class="n">3</div><h4>Test everything</h4><p>Every change gets rendered and watched. If it looks generic or "AI-made", it goes back.</p></div>
-    <div class="step"><div class="n">4</div><h4>Ship it</h4><p>Done means other people can use it: an installer, a clear guide and a public download.</p></div>
+  <div class="head"><h2>How I make things.</h2></div>
+  <div class="steps">
+    <div class="step"><h4>Start from the viewer</h4><p>What would make someone watch to the end? I cut anything slow, even work that took days.</p></div>
+    <div class="step"><h4>Set hard rules</h4><p>Quality is written down: no clipping, original characters only, indoor scenes always have a ceiling.</p></div>
+    <div class="step"><h4>Test everything</h4><p>Every change gets rendered and watched. If it looks generic or "AI-made", it goes back.</p></div>
+    <div class="step"><h4>Ship it</h4><p>Done means other people can use it: an installer, a clear guide and a public download.</p></div>
   </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="head rv"><span class="label"><b>05</b>Skills</span><h2>What I can do.</h2></div>
-  <div class="skills rv">
-    <div class="skill"><span class="i">(01)</span><h4>Product design</h4><p>Deciding what to build, for whom, and what to leave out. Two apps, each with a clear purpose.</p></div>
-    <div class="skill"><span class="i">(02)</span><h4>Python &amp; JavaScript</h4><p>Python for Reelwright: a video engine, a web server, accounts, payments and social posting. JavaScript for the FlatReels and BlockReels engines: canvas, three.js and Node.js. I also pair with AI to move faster.</p></div>
-    <div class="skill"><span class="i">(03)</span><h4>Storytelling</h4><p>Scripts that hook in the first line and land a payoff, from comedy shorts to longer explainers.</p></div>
-    <div class="skill"><span class="i">(04)</span><h4>Visual direction</h4><p>Characters, camera framing, captions and colour: making generated video feel made by a person.</p></div>
-    <div class="skill"><span class="i">(05)</span><h4>Brand &amp; interface</h4><p>Logos, websites and app interfaces with their own identity: paper cut-outs for one, toy blocks for the other.</p></div>
-    <div class="skill"><span class="i">(06)</span><h4>Quality assurance</h4><p>Beta tester at CM Client from 2022 to 2025: finding bugs in pre-release builds and reporting them clearly. I test my own releases the same way, as a stranger would.</p></div>
+  <div class="head"><h2>What I can do.</h2></div>
+  <div class="skills">
+    <div class="skill"><h4>Product design</h4><p>Deciding what to build, for whom, and what to leave out. Two apps, each with a clear purpose.</p></div>
+    <div class="skill"><h4>Python &amp; JavaScript</h4><p>Python for Reelwright: a video engine, a web server, accounts, payments and social posting. JavaScript for the FlatReels and BlockReels engines: canvas, three.js and Node.js. I also pair with AI to move faster.</p></div>
+    <div class="skill"><h4>Storytelling</h4><p>Scripts that hook in the first line and land a payoff, from comedy shorts to longer explainers.</p></div>
+    <div class="skill"><h4>Visual direction</h4><p>Characters, camera framing, captions and colour: making generated video feel made by a person.</p></div>
+    <div class="skill"><h4>Brand &amp; interface</h4><p>Logos, websites and app interfaces with their own identity: paper cut-outs for one, toy blocks for the other.</p></div>
+    <div class="skill"><h4>Quality assurance</h4><p>Beta tester at CM Client from 2022 to 2025: finding bugs in pre-release builds and reporting them clearly. I test my own releases the same way, as a stranger would.</p></div>
   </div>
-  <div class="tools rv"><span class="label">Built with</span><span>Python</span><span>JavaScript</span><span>Go</span><span>Whisper</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
+  <div class="tools"><span class="label">Built with</span><span>Python</span><span>JavaScript</span><span>Go</span><span>Whisper</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
 </div></section>
 
 <section id="about"><div class="wrap about">
-  <p class="big rv">I'm Maaz, a student and software developer.</p>
-  <div class="body rv">
+  <p class="big">I'm Maaz, a student and software developer.</p>
+  <div class="body">
     <p><b>I build engines that turn ideas into finished videos:</b> procedural 2D and 3D animation in JavaScript, and an AI video pipeline in Python.</p>
     <p>TopMark Studios is the name I publish my projects under. I started it to see if one sentence could become a finished video. It can, and that became FlatReels and BlockReels.</p>
     <p><b>I write Python and JavaScript.</b> Reelwright is built in Python, and I built significant parts of the FlatReels and BlockReels engines myself in JavaScript: the animation, the scene logic and the checks that keep every frame clean. I also work with an AI coding assistant to move faster; I decide what gets made, set the quality bar, and test every version.</p>
-    <p>Next, I want real people using these tools, and to keep making them better.</p>
-    <div class="studio"><img src="assets/mark.svg" alt=""><div><b>TopMark Studios</b><div class="label" style="letter-spacing:.08em;text-transform:none;margin-top:2px">Reelwright · FlatReels · BlockReels · Ascend by TopMark · lagroute</div></div></div>
+    <p>Next, I want more people using these tools, and to keep making them better.</p>
+    <div class="studio"><img src="assets/mark.svg" alt=""><div><b>TopMark Studios</b><div class="label" style="margin-top:2px">Reelwright, FlatReels, BlockReels, Ascend by TopMark and lagroute</div></div></div>
   </div>
 </div></section>
 
 <section class="contact wrap" id="contact">
-  <span class="label rv">Contact</span>
-  <h2 class="rv" style="margin-top:20px">Get in touch.</h2>
-  <p class="rv">Questions, ideas or collaboration: call, message or email me, find me on GitHub, or try the apps yourself.</p>
-  <a class="phone-big rv" href="tel:+923114402638">0311 4402638</a><br>
-  <a class="phone-big rv" style="font-size:clamp(22px, 2.6vw, 34px)" href="mailto:topmark.maaz@gmail.com">topmark.maaz@gmail.com</a>
-  <div class="links-row rv"><a class="pill solid" href="https://wa.me/923114402638" target="_blank" rel="noopener">WhatsApp ↗</a><a class="pill" href="mailto:topmark.maaz@gmail.com">Email ↗</a><a class="pill" href="https://github.com/ohkelper" target="_blank" rel="noopener">GitHub ↗</a><a class="pill" href="https://github.com/ohkelper/topmark-studios/releases/latest" target="_blank" rel="noopener">Download the apps ↗</a></div>
+  <h2>Get in touch.</h2>
+  <p>Questions, ideas or collaboration: call, message or email me, find me on GitHub, or try the apps yourself.</p>
+  <a class="phone-big" href="tel:+923114402638">0311 4402638</a><br>
+  <a class="phone-big" style="font-size:clamp(22px, 2.6vw, 34px)" href="mailto:topmark.maaz@gmail.com">topmark.maaz@gmail.com</a>
+  <div class="links-row"><a class="pill solid" href="https://wa.me/923114402638" target="_blank" rel="noopener">WhatsApp</a><a class="pill" href="mailto:topmark.maaz@gmail.com">Email</a><a class="pill" href="https://github.com/ohkelper" target="_blank" rel="noopener">GitHub</a><a class="pill" href="https://github.com/ohkelper/topmark-studios/releases/latest" target="_blank" rel="noopener">Download the apps</a></div>
 </section>
 
-<section class="coffee-sec wrap rv">
+<section class="coffee-sec wrap">
   <a class="coffee-card" href="https://exterity.gumroad.com/l/coffee" target="_blank" rel="noopener">
     <img src="assets/coffee-cover.jpg" alt="Buy me a coffee: help keep BlockReels free" loading="lazy">
-    <span class="cta">Enjoying my work? <b>Buy me a coffee ↗</b></span>
+    <span class="cta">Enjoying my work? <b>Buy me a coffee</b></span>
   </a>
 </section>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> TopMark Studios · Maaz</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> TopMark Studios, by Maaz</span><a href="#top">Back to top</a></div></footer>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 const nav = document.getElementById('nav'); addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive:true });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.12 });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
 <script>
 document.querySelectorAll('.final .vid').forEach(b => b.onclick = () => { const v = b.querySelector('video'), on = v.muted;
@@ -405,6 +387,5 @@ document.querySelectorAll('.shot').forEach(b => b.onclick = () => { lb.querySele
 lb.onclick = () => lb.classList.remove('on'); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 </script>
 <script src="assets/demos.js"></script>
-<script src="assets/glyphs.js"></script>
 </body>
 </html>
