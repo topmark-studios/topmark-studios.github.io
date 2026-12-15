@@ -1,15 +1,8 @@
-// ponytail.dev-style touches: a faint symbol grid behind the page, the name drawn out of ASCII symbols
-// (orange to blue, gently shimmering) and section headings that decode from symbols when they scroll in.
+// The name drawn out of ASCII symbols (orange to blue, gently shimmering).
 (() => {
   const SYM = '{}[]<>/\\*+=#$%&!?;:01~^|';
   const rnd = () => SYM[Math.random() * SYM.length | 0];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // background grid of dim symbols (static: redrawn only on resize)
-  const bg = document.getElementById('glyphs'), bx = bg.getContext('2d');
-  function drawBg() { bg.width = innerWidth; bg.height = innerHeight; bx.fillStyle = '#efe8dc'; bx.font = '12px JetBrains Mono, monospace';
-    for (let y = 14; y < bg.height; y += 18) for (let x = 0; x < bg.width; x += 14) if (Math.random() < .55) bx.fillText(rnd(), x, y); }
-  drawBg(); addEventListener('resize', drawBg);
 
   // "Maaz." as ASCII: sample the shape on a hidden canvas, fill it with symbols, colour by x
   const cv = document.getElementById('ascii'), cx = cv.getContext('2d'); let cells = [];
@@ -25,10 +18,4 @@
   document.fonts.ready.then(build); addEventListener('resize', build);
   if (!still) setInterval(() => { for (let i = 0; i < cells.length * .04; i++) { const p = cells[Math.random() * cells.length | 0]; if (p) p.c = rnd(); } paint(); }, 90);
 
-  // headings decode from symbols the first time they scroll into view
-  const decode = el => { const nodes = []; const walk = n => n.nodeType === 3 ? nodes.push([n, n.textContent]) : n.childNodes.forEach(walk); walk(el);
-    let f = 0; const total = 22, id = setInterval(() => { f++; for (const [n, txt] of nodes) n.textContent = [...txt].map((c, i) => c === ' ' || f / total > i / txt.length + .15 ? c : rnd()).join('');
-      if (f >= total + 8) { clearInterval(id); for (const [n, txt] of nodes) n.textContent = txt; } }, 35); };
-  if (!still) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); decode(e.target); } }), { threshold: .4 });
-    document.querySelectorAll('.head h2').forEach(h => io.observe(h)); }
 })();

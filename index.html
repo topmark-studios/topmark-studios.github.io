@@ -19,6 +19,7 @@ img { display:block; max-width:100%; }
 .wrap { max-width:1280px; margin:0 auto; padding:0 40px; }
 .serif { font-family:var(--sans); font-weight:700; }
 .label { font-size:14px; color:var(--dim); }
+.ascii-h1 { position:relative; } .ascii-h1 canvas { display:block; width:100%; height:auto; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 /* nav */
 nav { position:fixed; top:0; left:0; right:0; z-index:50; transition:background .3s, border-color .3s; border-bottom:1px solid transparent; }
@@ -197,7 +198,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 
 <header class="hero wrap" id="top">
   <div class="top">
-    <h1 style="flex:1;max-width:760px">Maaz</h1>
+    <h1 class="ascii-h1" style="flex:1;max-width:760px"><span class="sr">Maaz.</span><canvas id="ascii" aria-hidden="true"></canvas></h1>
     <div class="intro">
       <p>I make apps that turn ideas and streams into finished videos.</p>
       <div class="links-row" style="margin-top:22px"><a class="pill solid" href="https://flatreels.topmark-studios.workers.dev" target="_blank" rel="noopener">Try FlatReels online</a><a class="pill" href="#work">See them in action</a></div>
@@ -387,5 +388,6 @@ document.querySelectorAll('.shot').forEach(b => b.onclick = () => { lb.querySele
 lb.onclick = () => lb.classList.remove('on'); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 </script>
 <script src="assets/demos.js"></script>
+<script src="assets/glyphs.js"></script>
 </body>
 </html>
