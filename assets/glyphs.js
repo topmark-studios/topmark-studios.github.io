@@ -18,16 +18,10 @@
   document.fonts.ready.then(build); addEventListener('resize', build);
   if (!still) setInterval(() => { for (let i = 0; i < cells.length * .04; i++) { const p = cells[Math.random() * cells.length | 0]; if (p) p.c = rnd(); } paint(); }, 90);
 
-  // headings show as symbols until they are a third of the way up the screen, then decode left to right
-  if (!still) {
-    const scramble = txt => [...txt].map(c => c === ' ' ? c : rnd()).join('');
-    const decode = (el, nodes) => { let f = 0; const total = 34, id = setInterval(() => { f++;
-      for (const [n, txt] of nodes) n.textContent = [...txt].map((c, i) => c === ' ' || f / total > i / txt.length ? c : rnd()).join('');
-      if (f >= total) { clearInterval(id); for (const [n, txt] of nodes) n.textContent = txt; el.removeAttribute('aria-label'); } }, 40); };
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); decode(e.target, e.target._txt); } }), { rootMargin: '0px 0px -30% 0px' });
-    document.querySelectorAll('.head h2, .proj h3, .contact h2').forEach(h => { const nodes = [];
-      const walk = n => n.nodeType === 3 ? n.textContent.trim() && nodes.push([n, n.textContent]) : n.childNodes.forEach(walk); walk(h);
-      h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' ')); // screen readers get the real words, not the symbols
-      for (const [n, txt] of nodes) n.textContent = scramble(txt); h._txt = nodes; io.observe(h); });
-  }
+  // headings decode from symbols the first time they scroll into view
+  const decode = el => { const nodes = []; const walk = n => n.nodeType === 3 ? nodes.push([n, n.textContent]) : n.childNodes.forEach(walk); walk(el);
+    let f = 0; const total = 22, id = setInterval(() => { f++; for (const [n, txt] of nodes) n.textContent = [...txt].map((c, i) => c === ' ' || f / total > i / txt.length + .15 ? c : rnd()).join('');
+      if (f >= total + 8) { clearInterval(id); for (const [n, txt] of nodes) n.textContent = txt; } }, 35); };
+  if (!still) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); decode(e.target); } }), { threshold: .4 });
+    document.querySelectorAll('.head h2').forEach(h => io.observe(h)); }
 })();
