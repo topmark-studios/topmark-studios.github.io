@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | TopMark Studios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#1f1f22; --line:rgba(239,232,220,.12); --text:#efe8dc; --dim:rgba(239,232,220,.58); --orange:#ff5a2e; --sans:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; }
+* { box-sizing:border-box; margin:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
+a { color:inherit; text-decoration:none; }
+.wrap { width:100%; max-width:1200px; margin:0 auto; padding:0 clamp(20px, 4vw, 40px); }
+nav { border-bottom:1px solid var(--line); } nav .wrap { display:flex; align-items:center; height:72px; }
+.mark { display:flex; align-items:center; gap:12px; font-weight:700; } .mark img { width:28px; height:28px; }
+main { flex:1; display:flex; align-items:center; }
+.code { font-size:clamp(96px, 22vw, 260px); font-weight:700; line-height:.85; letter-spacing:-.04em; color:var(--orange); }
+h1 { font-size:clamp(32px, 5vw, 56px); line-height:1.05; letter-spacing:-.02em; margin:18px 0 12px; }
+p { color:var(--dim); max-width:520px; }
+.ways { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.pill { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:999px; padding:10px 20px; font-size:14.5px; font-weight:500; transition:background .2s, color .2s, border-color .2s; }
+.pill:hover, .pill:focus-visible { background:var(--text); color:var(--bg); border-color:var(--text); }
+.pill.solid { background:var(--text); color:var(--bg); } .pill.solid:hover, .pill.solid:focus-visible { background:var(--orange); border-color:var(--orange); color:#fff; }
+:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="mark" href="/"><img src="/assets/mark.svg" alt="">TopMark Studios</a></div></nav>
+<main><div class="wrap">
+  <div class="code" aria-hidden="true">404</div>
+  <h1>This page doesn't exist</h1>
+  <p>The link may be old or mistyped. Everything TopMark Studios makes is on the main page.</p>
+  <div class="ways"><a class="pill solid" href="/">Go to the main page</a><a class="pill" href="https://flatreels.topmark-studios.workers.dev">Try FlatReels online</a></div>
+</div></main>
+</body>
+</html>
