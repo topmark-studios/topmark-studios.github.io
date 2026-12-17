@@ -26,8 +26,8 @@
 
   // headings decode from symbols the first time they scroll into view
   const decode = el => { const nodes = []; const walk = n => n.nodeType === 3 ? nodes.push([n, n.textContent]) : n.childNodes.forEach(walk); walk(el);
-    let f = 0; const total = 22, id = setInterval(() => { f++; for (const [n, txt] of nodes) n.textContent = [...txt].map((c, i) => c === ' ' || f / total > i / txt.length + .15 ? c : rnd()).join('');
-      if (f >= total + 8) { clearInterval(id); for (const [n, txt] of nodes) n.textContent = txt; } }, 35); };
+    let f = 0; const total = 12, id = setInterval(() => { f++; for (const [n, txt] of nodes) n.textContent = [...txt].map((c, i) => c === ' ' || f / total > i / txt.length + .15 ? c : rnd()).join('');
+      if (f >= total + 3) { clearInterval(id); for (const [n, txt] of nodes) n.textContent = txt; } }, 30); };
   if (!still) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); decode(e.target); } }), { threshold: .4 });
     document.querySelectorAll('.head h2').forEach(h => io.observe(h)); }
 })();
