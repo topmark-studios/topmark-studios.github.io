@@ -19,6 +19,7 @@ img { display:block; max-width:100%; }
 .wrap { max-width:1280px; margin:0 auto; padding:0 40px; }
 .serif { font-family:var(--sans); font-weight:700; }
 .label { font-size:14px; color:var(--dim); }
+#glyphs { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.045; }
 .ascii-h1 { position:relative; } .ascii-h1 canvas { display:block; width:100%; height:auto; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 /* nav */
@@ -187,6 +188,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 </style>
 </head>
 <body>
+<canvas id="glyphs" aria-hidden="true"></canvas>
 
 <nav id="nav"><div class="wrap">
   <a class="mark" href="#top"><img src="assets/mark.svg" alt="">TopMark Studios</a>

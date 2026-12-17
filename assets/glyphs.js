@@ -1,8 +1,14 @@
-// The name drawn out of ASCII symbols (orange to blue, gently shimmering), and headings that decode from symbols as you scroll to them.
+// A faint symbol grid behind the page, the name drawn out of ASCII symbols (orange to blue, gently shimmering), and headings that decode from symbols as you scroll to them.
 (() => {
   const SYM = '{}[]<>/\\*+=#$%&!?;:01~^|';
   const rnd = () => SYM[Math.random() * SYM.length | 0];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // background grid of dim symbols (static: redrawn only on resize)
+  const bg = document.getElementById('glyphs'), bx = bg.getContext('2d');
+  function drawBg() { bg.width = innerWidth; bg.height = innerHeight; bx.fillStyle = '#efe8dc'; bx.font = '12px Consolas, monospace';
+    for (let y = 14; y < bg.height; y += 18) for (let x = 0; x < bg.width; x += 14) if (Math.random() < .55) bx.fillText(rnd(), x, y); }
+  drawBg(); addEventListener('resize', drawBg);
 
   // "Maaz." as ASCII: sample the shape on a hidden canvas, fill it with symbols, colour by x
   const cv = document.getElementById('ascii'), cx = cv.getContext('2d'); let cells = [];
