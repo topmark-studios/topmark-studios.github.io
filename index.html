@@ -184,6 +184,9 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
   .head, .proj, .about, .xp .row { grid-template-columns:1fr; gap:30px; } .xp .row { gap:10px; } .proj.flip .media { order:0; } .media .phone { display:none; }
   .steps, .skills, .studio-grid { grid-template-columns:1fr; } .shots-grid { grid-template-columns:1fr 1fr; } .step { border-right:0; border-bottom:1px solid var(--line); padding:28px 0 !important; }
   .facts { grid-template-columns:1fr 1fr; } section { padding-top:100px; }
+  /* grid columns may shrink below their content (long words, "Ascend by TopMark" in big type made the page 496px wide on a 375px phone) */
+  .proj > *, .head > *, .about > *, .xp .row > *, .facts > div { min-width:0; } .facts b, .proj p { overflow-wrap:anywhere; }
+  .proj h3 { flex-wrap:wrap; gap:6px 14px; font-size:clamp(40px, 12vw, 52px); } .proj h3 img { width:44px; height:44px; } .proj h3 span { font-size:.55em; flex-basis:100%; }
 }
 </style>
 </head>
@@ -376,5 +379,10 @@ lb.onclick = () => lb.classList.remove('on'); addEventListener('keydown', e => {
 </script>
 <script src="assets/demos.js"></script>
 <script src="assets/glyphs.js"></script>
+<script>
+// the lagroute demo frame grows to fit its page (on phones it is taller than 620px, which gave it its own scrollbar)
+document.querySelectorAll('iframe[src^="lagroute/"]').forEach(f => f.addEventListener('load', () => { const d = f.contentDocument; if (!d) return;
+  const fit = () => { f.style.height = Math.max(620, d.documentElement.scrollHeight) + 'px'; }; new ResizeObserver(fit).observe(d.body); fit(); }));
+</script>
 </body>
 </html>
