@@ -21,6 +21,7 @@
   --sans:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; }
 * { box-sizing:border-box; margin:0; }
 html { scroll-behavior:smooth; }
+html.lenis, html.lenis body { height:auto; } html.lenis { scroll-behavior:auto; } .lenis.lenis-smooth iframe { pointer-events:none; }
 body { background:var(--bg); color:var(--text); font:16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
 a { color:inherit; text-decoration:none; }
 img { display:block; max-width:100%; }
@@ -387,6 +388,11 @@ lb.onclick = () => lb.classList.remove('on'); addEventListener('keydown', e => {
 </script>
 <script src="assets/demos.js"></script>
 <script src="assets/glyphs.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script>
+/* smooth wheel scrolling (Lenis, MIT, darkroom.engineering); off for reduced motion, phones keep their own touch scrolling */
+if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) new Lenis({ autoRaf: true, anchors: true });
+</script>
 <script>
 // the lagroute demo frame grows to fit its page (on phones it is taller than 620px, which gave it its own scrollbar)
 document.querySelectorAll('iframe[src^="lagroute/"]').forEach(f => f.addEventListener('load', () => { const d = f.contentDocument; if (!d) return;
