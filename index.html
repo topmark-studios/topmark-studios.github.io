@@ -77,7 +77,7 @@ section { padding:150px 0 0; }
 .media .phone { position:absolute; width:31%; border-radius:16px; border:1px solid rgba(255,255,255,.18); overflow:hidden; box-shadow:6px 6px 0 rgba(0,0,0,.55); right:-4%; bottom:-14%; }
 .media .phone.b { right:auto; left:-4%; }
 .media.duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.media.duo img { border-radius:14px; border:1px solid var(--line); }
+.media.duo img { border-radius:14px; border:1px solid var(--line); height:auto; }
 .media.duo img:last-child { margin-top:50px; }
 .media.land img + img { margin-top:16px; width:78%; margin-left:auto; }
 .media.land img { border-radius:14px; border:1px solid var(--line); }
@@ -93,7 +93,7 @@ section { padding:150px 0 0; }
 .dm-desc { padding:16px 20px 4px; color:var(--dim); font-size:14.5px; min-height:72px; }
 .dm-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; padding:10px 14px 16px; }
 .dm-steps button { position:relative; background:none; border:0; color:var(--dim); font:500 13px var(--sans); text-align:left; padding:10px 6px 12px; cursor:pointer; border-top:2px solid var(--line); }
-.dm-steps button span { display:block; font-family:var(--sans); font-size:15px; opacity:.7; }
+.dm-steps button span { display:block; font-family:var(--sans); font-size:15px; }
 .dm-steps button.on, .dm-steps button.done { color:var(--text); }
 .dm-steps button i { position:absolute; left:0; top:-2px; height:2px; width:0; background:var(--orange); }
 .demo.blue .dm-steps button i { background:var(--blue); } .demo.violet .dm-steps button i { background:#ffd43b; }
@@ -155,7 +155,7 @@ section { padding:150px 0 0; }
 .xp { border-top:1px solid var(--line); }
 .xp .row { display:grid; grid-template-columns:140px 1fr 1.2fr; gap:40px; padding:34px 0; border-bottom:1px solid var(--line); align-items:baseline; }
 .xp .when { font-size:14px; color:var(--orange); }
-.xp h4 { font-family:var(--sans); font-weight:700; font-size:34px; line-height:1.05; }
+.xp h3 { font-family:var(--sans); font-weight:700; font-size:34px; line-height:1.05; }
 .xp .org { display:block; margin-top:6px; color:var(--dim); font-size:15px; }
 .xp p { color:var(--dim); font-size:15.5px; }
 /* process */
@@ -169,7 +169,7 @@ section { padding:150px 0 0; }
 .skill { background:var(--bg); padding:34px 32px 38px; transition:background .3s; }
 .skill:hover { background:var(--bg2); }
 .skill .i { font-family:var(--sans); font-size:15px; color:var(--dim); }
-.skill h4 { font-family:var(--sans); font-weight:700; font-size:34px; line-height:1.05; margin:0 0 12px; }
+.skill h3 { font-family:var(--sans); font-weight:700; font-size:34px; line-height:1.05; margin:0 0 12px; }
 .skill p { color:var(--dim); font-size:15px; }
 .tools { display:flex; flex-wrap:wrap; gap:10px; margin-top:40px; align-items:center; }
 .tools .label { margin-right:10px; } .tools span:not(.label) { border:1px solid var(--line); border-radius:999px; padding:8px 16px; font-size:14px; }
@@ -298,7 +298,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
   </article>
 
   <article class="proj flip">
-    <div class="media duo"><img src="assets/ascend-review.jpg" alt="Ascend review screen" loading="lazy"><img src="assets/ascend-plan.jpg" alt="Ascend daily plan screen" loading="lazy"></div>
+    <div class="media duo"><img src="assets/ascend-review.jpg" alt="Ascend review screen" width="780" height="1688" loading="lazy"><img src="assets/ascend-plan.jpg" alt="Ascend daily plan screen" width="780" height="1688" loading="lazy"></div>
     <div>
       <span class="num">In development</span>
       <h3><img src="assets/ascend-logo.svg" alt="">Ascend <span style="color:var(--dim)">by TopMark</span></h3>
@@ -328,18 +328,18 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
 <section id="experience"><div class="wrap">
   <div class="head"><h2>Where I've worked.</h2></div>
   <div class="xp">
-    <div class="row"><div class="when">Now</div><div><h4>Founder &amp; Software Developer</h4><span class="org">TopMark Studios</span></div><p>My own label. I design, build and release Reelwright (Python), FlatReels and BlockReels (JavaScript).</p></div>
-    <div class="row"><div class="when">2022 – 2025</div><div><h4>Beta Tester, Quality Assurance</h4><span class="org">CM Client</span></div><p>I tested pre-release builds before they reached players, actively hunting for bugs and reporting them with clear steps so the developers could reproduce and fix them.</p></div>
+    <div class="row"><div class="when">Now</div><div><h3>Founder &amp; Software Developer</h3><span class="org">TopMark Studios</span></div><p>My own label. I design, build and release Reelwright (Python), FlatReels and BlockReels (JavaScript).</p></div>
+    <div class="row"><div class="when">2022 – 2025</div><div><h3>Beta Tester, Quality Assurance</h3><span class="org">CM Client</span></div><p>I tested pre-release builds before they reached players, actively hunting for bugs and reporting them with clear steps so the developers could reproduce and fix them.</p></div>
   </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
   <div class="head"><h2>What I can do.</h2></div>
   <div class="skills">
-    <div class="skill"><h4>Product design</h4><p>Deciding what to build, for whom, and what to leave out. Two apps, each with a clear purpose.</p></div>
-    <div class="skill"><h4>Python</h4><p>Reelwright: a video engine, a web server, accounts, payments and social posting.</p></div>
-    <div class="skill"><h4>JavaScript</h4><p>The FlatReels and BlockReels engines and websites: canvas, three.js, Node.js and Cloudflare Workers. I also pair with AI to move faster.</p></div>
-    <div class="skill"><h4>Quality assurance</h4><p>Beta tester at CM Client from 2022 to 2025: finding bugs in pre-release builds and reporting them clearly. I test my own releases the same way, as a stranger would.</p></div>
+    <div class="skill"><h3>Product design</h3><p>Deciding what to build, for whom, and what to leave out. Two apps, each with a clear purpose.</p></div>
+    <div class="skill"><h3>Python</h3><p>Reelwright: a video engine, a web server, accounts, payments and social posting.</p></div>
+    <div class="skill"><h3>JavaScript</h3><p>The FlatReels and BlockReels engines and websites: canvas, three.js, Node.js and Cloudflare Workers. I also pair with AI to move faster.</p></div>
+    <div class="skill"><h3>Quality assurance</h3><p>Beta tester at CM Client from 2022 to 2025: finding bugs in pre-release builds and reporting them clearly. I test my own releases the same way, as a stranger would.</p></div>
   </div>
   <div class="tools"><span class="label">Built with</span><span>Python</span><span>JavaScript</span><span>Go</span><span>Whisper</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
 </div></section>
