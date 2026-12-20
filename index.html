@@ -333,7 +333,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <p><b>Newer Minecraft on older hardware.</b> The main purpose of RustClient is to make newer versions of Minecraft work on older hardware that no longer supports them. It started on an Intel HD 2000, whose graphics driver stops at OpenGL 3.1. Minecraft 1.21 needs 3.2 and won't even start there.</p>
       <p>The answer is a graphics bridge: a small layer between the game and the old driver. It tells the game it has the newer OpenGL it asks for, then rewrites the game's shaders and drawing calls into ones the old driver understands. With the bridge, 1.21 starts and plays on a card it was never meant to run on, and a Performance mode keeps it smooth.</p>
       <p>Written in <b>Rust</b> on the bare Windows API, so it's one small exe with no runtime. It plays 1.8, 1.21 and newer, and 26.x.</p>
-      <div class="facts"><div><span>Versions</span><b>1.8, 1.21+, 26.x</b></div><div><span>Graphics</span><b>OpenGL 3.1 and up</b></div><div><span>Runs on</span><b>Windows</b></div></div>
+      <div class="facts"><div><span>Versions</span><b>1.8, 1.21+, 26.x</b></div><div><span>Graphics</span><b>OpenGL 3.1 and up</b></div><div><span>Built for</span><b>Intel HD 2000</b></div></div>
       <div class="tags"><span>Rust</span><span>Win32 API</span><span>OpenGL</span><span>GLSL shaders</span></div>
     </div>
   </article>
