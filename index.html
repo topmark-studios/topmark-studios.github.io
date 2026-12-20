@@ -248,6 +248,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <p class="lead">I'm working on more apps.</p>
       <p>In progress right now:</p>
       <ul class="prod">
+        <li><img src="assets/rustclient-logo.svg" alt=""><div><b>RustClient</b><span>A Minecraft launcher that makes newer versions run on older hardware. Windows app. <a href="#rustclient" style="color:var(--text);text-decoration:underline;text-underline-offset:3px">See it</a></span></div></li>
         <li><img src="assets/lagroute-logo.svg" alt=""><div><b>lagroute</b><span>Finds the fastest route to a game server and sends your game through it to lower ping. Minecraft, Valve, Blizzard and Roblox games. Windows app. <a href="#lagroute" style="color:var(--text);text-decoration:underline;text-underline-offset:3px">Try the demo</a></span></div></li>
       </ul>
       <span class="soon">More coming soon</span>
@@ -324,6 +325,18 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
       <div class="links-row"><a class="pill solid" href="lagroute/demo.html" target="_blank" rel="noopener">Full-screen demo</a></div>
     </div>
   </article>
+
+  <article class="proj" id="rustclient" style="scroll-margin-top:80px;grid-template-columns:1fr">
+    <div>
+      <span class="num">In progress</span>
+      <h3><img src="assets/rustclient-logo.svg" alt="" style="image-rendering:pixelated">RustClient</h3>
+      <p><b>Newer Minecraft on older hardware.</b> The main purpose of RustClient is to make newer versions of Minecraft work on older hardware that no longer supports them. It started on an Intel HD 2000, whose graphics driver stops at OpenGL 3.1. Minecraft 1.21 needs 3.2 and won't even start there.</p>
+      <p>The answer is a graphics bridge: a small layer between the game and the old driver. It tells the game it has the newer OpenGL it asks for, then rewrites the game's shaders and drawing calls into ones the old driver understands. With the bridge, 1.21 starts and plays on a card it was never meant to run on, and a Performance mode keeps it smooth.</p>
+      <p>Written in <b>Rust</b> on the bare Windows API, so it's one small exe with no runtime. It plays 1.8, 1.21 and newer, and 26.x.</p>
+      <div class="facts"><div><span>Versions</span><b>1.8, 1.21+, 26.x</b></div><div><span>Graphics</span><b>OpenGL 3.1 and up</b></div><div><span>Runs on</span><b>Windows</b></div></div>
+      <div class="tags"><span>Rust</span><span>Win32 API</span><span>OpenGL</span><span>GLSL shaders</span></div>
+    </div>
+  </article>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -342,7 +355,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
     <div class="skill"><h3>JavaScript</h3><p>The FlatReels and BlockReels engines and websites: canvas, three.js, Node.js and Cloudflare Workers. I also pair with AI to move faster.</p></div>
     <div class="skill"><h3>Quality assurance</h3><p>Beta tester at CM Client from 2022 to 2025: finding bugs in pre-release builds and reporting them clearly. I test my own releases the same way, as a stranger would.</p></div>
   </div>
-  <div class="tools"><span class="label">Built with</span><span>Python</span><span>JavaScript</span><span>Go</span><span>Whisper</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
+  <div class="tools"><span class="label">Built with</span><span>Python</span><span>JavaScript</span><span>Go</span><span>Rust</span><span>Whisper</span><span>Node.js</span><span>three.js</span><span>Canvas 2D</span><span>FFmpeg</span><span>GitHub Actions</span><span>Gemini API</span><span>Kokoro TTS</span></div>
 </div></section>
 
 <section id="about"><div class="wrap about">
@@ -352,7 +365,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; padding:30
     <p>TopMark Studios is the name I publish my projects under. I started it to see if one sentence could become a finished video. It can, and that became FlatReels and BlockReels.</p>
     <p><b>I write Python and JavaScript.</b> Reelwright is built in Python, and I built significant parts of the FlatReels and BlockReels engines myself in JavaScript: the animation, the scene logic and the checks that keep every frame clean. I also work with an AI coding assistant to move faster; I decide what gets made, set the quality bar, and test every version.</p>
     <p>Next, I want more people using these tools, and to keep making them better.</p>
-    <div class="studio"><img src="assets/mark.svg" alt=""><div><b>TopMark Studios</b><div class="label" style="margin-top:2px">Reelwright, FlatReels, BlockReels, Ascend by TopMark and lagroute</div></div></div>
+    <div class="studio"><img src="assets/mark.svg" alt=""><div><b>TopMark Studios</b><div class="label" style="margin-top:2px">Reelwright, FlatReels, BlockReels, Ascend by TopMark, lagroute and RustClient</div></div></div>
   </div>
 </div></section>
 
