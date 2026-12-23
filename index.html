@@ -46,8 +46,10 @@ nav a { text-decoration:none; font-weight:500; } nav a:not(.mark):hover { text-d
 .hero .say { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:64px; align-items:end; }
 h1 canvas { display:block; width:100%; }
 .hero .say p { color:var(--soft); margin-bottom:20px; } .hero .say .lede { color:var(--ink); font-size:clamp(24px, 2.3vw, 34px); line-height:1.15; margin-bottom:16px; }
-.reel { display:flex; gap:12px; margin-top:48px; padding:0 max(40px, calc((100vw - 1320px) / 2)) 72px; overflow-x:auto; scrollbar-width:none; } .reel::-webkit-scrollbar { display:none; }
-.reel a { flex:none; text-decoration:none; } .reel :is(img, video) { height:clamp(300px, 52vh, 480px); width:auto; max-width:none; border-radius:6px; background:#000; }
+.row { --h:clamp(300px, 52vh, 480px); position:relative; margin-top:48px; }
+.go { position:absolute; top:calc(var(--h) / 2 - 28px); right:20px; display:grid; place-items:center; width:56px; height:56px; padding:0; border:0; border-radius:8px; background:var(--ink); color:var(--page); box-shadow:0 0 0 1px var(--page); cursor:pointer; transition:opacity .15s var(--ease); } .go:hover { background:var(--hover); } .go:disabled { opacity:0; pointer-events:none; } .go[data-go="-1"] { right:auto; left:20px; }
+.reel { display:flex; gap:12px; padding:0 max(40px, calc((100vw - 1320px) / 2)) 72px; overflow-x:auto; scrollbar-width:none; } .reel::-webkit-scrollbar { display:none; }
+.reel a { flex:none; text-decoration:none; } .reel :is(img, video) { height:var(--h); width:auto; max-width:none; border-radius:6px; background:#000; }
 .reel span { display:block; margin-top:12px; font-size:15px; color:var(--soft); } .reel b { color:var(--ink); font-weight:600; } .reel a:hover b { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; }
 /* rooms: every project in its own colours */
 .room { position:relative; background:var(--bg); color:var(--fg); padding:120px 0; }
@@ -130,7 +132,7 @@ dialog { margin:auto; padding:0; border:0; background:none; color:#fff; max-widt
 @media (max-width:1100px) { .film, .film.right { grid-template-columns:280px minmax(0,1fr); gap:48px; } .film.right { grid-template-columns:minmax(0,1fr) 280px; } .show, .launcher, .route, .face { grid-template-columns:minmax(0,1fr); gap:48px; } .phones { max-width:640px; } .route > div { position:static; order:-1; } }
 @media (max-width:760px) {
   .wrap { padding:0 20px; } nav .wrap { gap:20px; } .mark span { display:none; }
-  .hero { padding-top:32px; } .hero .say, .top, .me .two, .list dl > div, .screens { grid-template-columns:minmax(0,1fr); } .hero .say { gap:24px; } .reel { padding:0 20px 56px; margin-top:32px; } .reel :is(img, video) { height:300px; }
+  .hero { padding-top:32px; } .hero .say, .top, .me .two, .list dl > div, .screens { grid-template-columns:minmax(0,1fr); } .hero .say { gap:24px; } .row { --h:300px; margin-top:32px; } .reel { padding:0 20px 56px; } .go { width:48px; height:48px; right:12px; } .go[data-go="-1"] { left:12px; }
   .room { padding:80px 0; } .ascend { padding-bottom:0; } .top { margin-bottom:40px; } .film, .film.right { grid-template-columns:minmax(0,1fr); gap:40px; } .film.right .clip { order:0; } .clip { position:relative; top:0; max-width:320px; max-height:none; }
   .screens { grid-template-rows:none; margin-top:48px; } .shot:first-child { grid-row:auto; } .shot:last-child img { position:static; height:auto; }
   .dm-steps { gap:4px; padding:8px 12px 16px; } .dm-steps button { font-size:12px; line-height:1.25; } .dm-desc { min-height:112px; } .phones { height:440px; } .phones img { border-radius:18px 18px 0 0; } .phones img + img { margin-top:48px; }
@@ -153,13 +155,13 @@ dialog { margin:auto; padding:0; border:0; background:none; color:#fff; max-widt
     <p>I’m a student and software developer. TopMark Studios is the name I publish under, and it’s just me.</p>
     <div class="acts"><a class="btn" href="https://flatreels.topmark-studios.workers.dev" target="_blank" rel="noopener">Try FlatReels online</a><a class="link" href="#contact">Contact me</a></div></div>
   </div>
-  <div class="reel" id="reel">
+  <div class="row"><div class="reel" id="reel">
     <a href="#flatreels"><video src="assets/clip-flatreels.mp4" poster="assets/clip-flatreels.jpg" width="360" height="640" autoplay muted loop playsinline aria-hidden="true"></video><span><b>FlatReels</b> made this</span></a>
     <a href="#rustclient"><img src="assets/rc-26.1.2.jpg" width="1040" height="660" alt="RustClient’s Play page with Minecraft 26.1.2 picked"><span><b>RustClient</b> starts Minecraft</span></a>
     <a href="#blockreels"><video src="assets/clip-blockreels.mp4" poster="assets/clip-blockreels.jpg" width="360" height="640" autoplay muted loop playsinline aria-hidden="true"></video><span><b>BlockReels</b> made this</span></a>
     <a href="#reelwright"><img src="assets/rw-create.jpg" width="1120" height="695" alt="Reelwright’s Create page"><span><b>Reelwright</b> cuts streams into clips</span></a>
     <a href="#ascend"><img src="assets/ascend-review.jpg" width="780" height="1688" alt="A review in Ascend"><span><b>Ascend</b> reviews a selfie</span></a>
-  </div>
+  </div><button class="go" data-go="-1" aria-label="Previous projects"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="go" data-go="1" aria-label="More projects"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </header>
 
 <div id="work">

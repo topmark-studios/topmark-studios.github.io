@@ -38,6 +38,12 @@ clips.forEach(b => b.onclick = () => {
   if (loud) { const v = b.querySelector('video'); v.currentTime = 0; v.play(); }
 });
 
+/* arrows slide the row of work; each one goes away at its end */
+const reel = $('#reel'), arrows = all('.go');
+const ends = () => arrows.forEach(b => { b.disabled = b.dataset.go < 0 ? reel.scrollLeft < 4 : reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 4; });
+arrows.forEach(b => b.onclick = () => reel.scrollBy({ left: b.dataset.go * reel.clientWidth * .7, behavior: still ? 'auto' : 'smooth' }));
+reel.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); addEventListener('load', ends); ends();
+
 /* screenshots open full size */
 const lb = $('#lb');
 all('.shot').forEach(b => b.onclick = () => { const i = lb.querySelector('img'), from = b.querySelector('img'); i.src = from.src; i.alt = from.alt; lb.querySelector('p').textContent = b.dataset.cap; lb.showModal(); });
