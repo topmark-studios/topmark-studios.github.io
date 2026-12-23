@@ -3,7 +3,7 @@
 (() => {
   const F = { bg: '#f3ede2', paper: '#fffaf1', ink: '#2a1c13', acc: '#ff5a2e', soft: '#d9cdb9', skin: '#f2c9a0' };
   const B = { bg: '#e9edf3', paper: '#ffffff', ink: '#111216', acc: '#2e7dff', soft: '#c5cdd9' };
-  const svg = (bg, body) => `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" font-family="Bricolage Grotesque, Segoe UI, sans-serif"><rect width="480" height="270" fill="${bg}"/>${body}</svg>`;
+  const svg = (bg, body) => `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" font-family="Archivo, Segoe UI, sans-serif"><rect width="480" height="270" fill="${bg}"/>${body}</svg>`;
   const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 12}" font-weight="${o.w || 500}" fill="${o.fill || '#000'}" ${o.anchor ? `text-anchor="${o.anchor}"` : ''} ${o.mono ? 'font-family="Consolas, Courier New, monospace"' : ''} ${o.cls ? `class="${o.cls}" style="--d:${o.d || 0}s"` : ''}>${s}</text>`;
   const fade = (d, inner) => `<g class="fade" style="--d:${d}s">${inner}</g>`;
   // waveform: bars that pulse like speech
@@ -135,7 +135,7 @@
   const DEMOS = { flat, block, reel };
   for (const el of document.querySelectorAll('.demo[data-demo]')) {
     const D = DEMOS[el.dataset.demo]; const stage = el.querySelector('.dm-stage'), desc = el.querySelector('.dm-desc'), rail = el.querySelector('.dm-steps'), typed = el.querySelector('.typed');
-    el.querySelector('.lab').textContent = D.label || 'Idea'; rail.innerHTML = D.steps.map((s, i) => `<button data-i="${i}"><span>0${i + 1}</span>${s.t}<i></i></button>`).join('');
+    el.querySelector('.lab').textContent = D.label || 'Idea'; rail.innerHTML = D.steps.map((s, i) => `<button data-i="${i}">${s.t}<i></i></button>`).join('');
     let cur = -1, timer = null, started = false;
     const show = i => { cur = i; stage.innerHTML = D.steps[i].s; desc.textContent = D.steps[i].d; stage.querySelectorAll('animateMotion').forEach(a => { try { a.beginElement(); } catch {} });
       rail.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); }); };
