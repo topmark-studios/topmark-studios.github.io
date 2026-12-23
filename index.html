@@ -115,7 +115,7 @@ h1 canvas { display:block; width:100%; }
 .bar canvas { position:absolute; left:0; top:0; width:100%; height:100%; image-rendering:pixelated; transform:translateY(-101%); transition:transform .42s var(--ease); } .bar [aria-pressed=true] { color:#fff; } .bar [aria-pressed=true] canvas { transform:none; } .bar span { position:relative; }
 /* lagroute, Ascend */
 .route { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:64px; align-items:start; } .route iframe { display:block; width:100%; height:620px; border:0; border-radius:8px; background:#0b0b0b; }
-.route > div { position:sticky; top:96px; } .route .acts { margin-top:32px; }
+.route > div { position:sticky; top:96px; } .route .acts, .launcher .acts { margin-top:32px; }
 .ascend { padding-bottom:0; overflow:hidden; } .face { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,640px); gap:80px; align-items:start; } .face h2 { margin-bottom:32px; } .face .lede { margin-bottom:24px; } .face h2 small { display:block; font-size:.36em; letter-spacing:-.01em; color:var(--acc); margin-top:12px; font-weight:500; }
 .phones { display:grid; grid-template-columns:1fr 1fr; gap:16px; height:720px; } .phones img { border-radius:28px 28px 0 0; box-shadow:0 0 0 1px rgba(255,255,255,.16); } .phones img + img { margin-top:88px; }
 /* the person */
@@ -215,7 +215,8 @@ dialog { margin:auto; padding:0; border:0; background:none; color:#fff; max-widt
     <p>RustClient puts a small graphics bridge between the two. It tells the game it has the newer OpenGL, then rewrites the game’s shaders and drawing calls into ones the old driver understands.</p>
     <p>The launcher is one small exe on the bare Windows API. It draws its own interface, installs mods, and adds an in-game menu for zoom, crosshairs, key displays and armor. It plays 1.8, 1.21 and newer, and 26.x.</p>
     <p>Still in progress, so there’s no download yet.</p>
-    <p class="made"><b>Made with</b> Rust, Win32, OpenGL, GLSL and Java</p></div>
+    <p class="made"><b>Made with</b> Rust, Win32, OpenGL, GLSL and Java</p>
+    <div class="acts"><a class="btn" href="https://topmark-studios.github.io/rustclient/" target="_blank" rel="noopener">Visit the RustClient site</a></div></div>
   </div>
 </div></section>
 
